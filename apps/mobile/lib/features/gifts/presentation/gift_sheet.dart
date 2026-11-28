@@ -703,43 +703,60 @@ class GiftBottomBar extends StatelessWidget {
         SoulSpacing.sm + MediaQuery.paddingOf(context).bottom,
       ),
       decoration: BoxDecoration(border: Border(top: BorderSide(color: colors.border))),
-      child: Row(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          InkWell(
-            borderRadius: BorderRadius.circular(SoulRadius.pill),
-            onTap: onTopUp,
-            child: Padding(
-              padding: const EdgeInsets.all(SoulSpacing.xs),
-              child: Row(
-                children: [
-                  const CoinIcon(size: 20),
-                  const SizedBox(width: SoulSpacing.xs),
-                  Text(
-                    DisplayFormat.compact(balance),
-                    style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
+          Row(
+            children: [
+              Expanded(
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(SoulRadius.pill),
+                  onTap: onTopUp,
+                  child: Padding(
+                    padding: const EdgeInsets.all(SoulSpacing.xs),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const CoinIcon(size: 20),
+                        const SizedBox(width: SoulSpacing.xs),
+                        Flexible(
+                          child: Text(
+                            DisplayFormat.compact(balance),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
+                          ),
+                        ),
+                        Icon(Icons.add_circle_outline_rounded, size: 16, color: colors.textSecondary),
+                      ],
+                    ),
                   ),
-                  Icon(Icons.add_circle_outline_rounded, size: 16, color: colors.textSecondary),
-                ],
+                ),
               ),
-            ),
+              const SizedBox(width: SoulSpacing.sm),
+              SizedBox(
+                width: 88,
+                child: FilledButton(
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size(88, 40),
+                    padding: const EdgeInsets.symmetric(horizontal: SoulSpacing.sm),
+                    backgroundColor: const Color(0xFF8A2BE2),
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(SoulRadius.md)),
+                  ),
+                  onPressed: onSend,
+                  child: Text(l10n.giftsSend, maxLines: 1, overflow: TextOverflow.ellipsis),
+                ),
+              ),
+            ],
           ),
-          const Spacer(),
-          for (final q in quickQuantities) qty('$q', quantity == q, () => onQuantity(q)),
-          qty(custom ? '$quantity' : l10n.giftsOther, custom, onOtherQuantity),
-          const SizedBox(width: SoulSpacing.xs),
-          SizedBox(
-            width: 76,
-            child: FilledButton(
-              style: FilledButton.styleFrom(
-                minimumSize: const Size(76, 40),
-                padding: const EdgeInsets.symmetric(horizontal: SoulSpacing.sm),
-                backgroundColor: const Color(0xFF8A2BE2),
-                foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(SoulRadius.md)),
-              ),
-              onPressed: onSend,
-              child: Text(l10n.giftsSend, maxLines: 1, overflow: TextOverflow.ellipsis),
-            ),
+          const SizedBox(height: SoulSpacing.xs),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              for (final q in quickQuantities) qty('$q', quantity == q, () => onQuantity(q)),
+              qty(custom ? '$quantity' : l10n.giftsOther, custom, onOtherQuantity),
+            ],
           ),
         ],
       ),
