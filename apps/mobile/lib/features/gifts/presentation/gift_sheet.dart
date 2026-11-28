@@ -345,9 +345,7 @@ class _TargetChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.soulColors;
-    return Tooltip(
-      message: label,
-      child: Material(
+    return Material(
         color: selected ? colors.gold : colors.card,
         borderRadius: BorderRadius.circular(SoulRadius.md),
         child: InkWell(
@@ -372,7 +370,6 @@ class _TargetChip extends StatelessWidget {
             ),
           ),
         ),
-      ),
     );
   }
 }
