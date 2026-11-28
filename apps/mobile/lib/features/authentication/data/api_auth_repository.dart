@@ -38,11 +38,11 @@ class ApiAuthRepository implements AuthRepository {
   Future<void> _authenticate(String path, Map<String, dynamic> body) async {
     try {
       final response = await dio.post<Object?>(path, data: body);
-      final tokens = unwrapData<({String access, String refresh})>(response.data, (data) {
+      final issued = unwrapData<({String access, String refresh})>(response.data, (data) {
         final map = data! as Map<String, dynamic>;
         return (access: map['accessToken'] as String, refresh: map['refreshToken'] as String);
       });
-      await tokens.saveTokens(accessToken: tokens.access, refreshToken: tokens.refresh);
+      await tokens.saveTokens(accessToken: issued.access, refreshToken: issued.refresh);
     } catch (error, stack) {
       throw mapError(error, stack);
     }
