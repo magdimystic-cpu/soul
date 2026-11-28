@@ -75,7 +75,7 @@ erDiagram
 | `moderation_actions`        | `id`                          | actor/target/report (SetNull)                                               | idx (`target_user_id`,`created_at` DESC), (`actor_id`,`created_at` DESC), `report_id`           |
 | `audit_logs`                | `id`                          | `actor_id` (SetNull)                                                        | idx (`entity_type`,`entity_id`), (`actor_id`,`created_at` DESC), `created_at`                   |
 
-Constraints to add as raw SQL in the first migration (Prisma cannot express them):
+Constraints added as raw SQL at the end of the first migration (Prisma cannot express them):
 `CHECK (requester_id <> addressee_id)` on `friendships`, `CHECK (blocker_id <> blocked_id)` on
 `user_blocks`, `CHECK (price_coins > 0)` on `gifts`, `CHECK (quantity > 0)` on `gift_transactions`,
 and a partial unique index `room_participants (room_id, user_id) WHERE left_at IS NULL` (one active

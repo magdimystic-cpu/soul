@@ -30,6 +30,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Start report
+        working-directory: .
+        run: touch flutter-report.txt flutter-status.txt
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -80,6 +84,7 @@ jobs:
             echo "analyze=${{ steps.analyze.outcome }}"
             echo "test=${{ steps.test.outcome }}"
             echo "build=${{ steps.build.outcome }}"
+            echo "job=${{ job.status }}"
             echo "commit=${{ github.sha }}"
           } | tee ../../flutter-status.txt
 
@@ -104,6 +109,7 @@ jobs:
         run: |
           git config user.name "soul-ci"
           git config user.email "ci@users.noreply.github.com"
+          touch flutter-report.txt flutter-status.txt
           mkdir -p /tmp/report && cp flutter-report.txt flutter-status.txt /tmp/report/
           git switch --orphan ci-mobile
           find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
