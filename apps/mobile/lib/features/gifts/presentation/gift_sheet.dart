@@ -171,7 +171,7 @@ class _GiftPanelState extends ConsumerState<GiftPanel> {
             child: Align(alignment: AlignmentDirectional.centerStart, child: DemoBadge()),
           ),
         const SizedBox(height: SoulSpacing.sm),
-        _RecipientsRow(
+        GiftRecipientsRow(
           recipients: widget.recipients,
           selectedIds: _target == GiftTarget.selected ? _selectedIds : const {},
           target: _target,
@@ -179,7 +179,7 @@ class _GiftPanelState extends ConsumerState<GiftPanel> {
           onTarget: (target) => setState(() => _target = target),
         ),
         Divider(height: SoulSpacing.lg, color: colors.border),
-        _LevelBar(points: session.wealthPoints, pendingCoins: _total),
+        GiftLevelBar(points: session.wealthPoints, pendingCoins: _total),
         Expanded(
           child: AsyncValueView<List<Gift>>(
             value: ref.watch(giftCatalogProvider),
@@ -204,7 +204,7 @@ class _GiftPanelState extends ConsumerState<GiftPanel> {
                       children: [
                         for (final category in GiftCategory.values)
                           category == GiftCategory.custom
-                              ? const _CustomGiftsIntro()
+                              ? const CustomGiftsIntro()
                               : _GiftGrid(
                                   gifts: gifts.where((g) => g.category == category).toList(),
                                   selected: _gift,
@@ -219,7 +219,7 @@ class _GiftPanelState extends ConsumerState<GiftPanel> {
             ),
           ),
         ),
-        _BottomBar(
+        GiftBottomBar(
           balance: balance,
           quantity: _quantity,
           quickQuantities: _quickQuantities,
@@ -236,8 +236,9 @@ class _GiftPanelState extends ConsumerState<GiftPanel> {
   }
 }
 
-class _RecipientsRow extends StatelessWidget {
-  const _RecipientsRow({
+class GiftRecipientsRow extends StatelessWidget {
+  const GiftRecipientsRow({
+    super.key,
     required this.recipients,
     required this.selectedIds,
     required this.target,
@@ -374,8 +375,8 @@ class _TargetChip extends StatelessWidget {
   }
 }
 
-class _LevelBar extends StatelessWidget {
-  const _LevelBar({required this.points, required this.pendingCoins});
+class GiftLevelBar extends StatelessWidget {
+  const GiftLevelBar({super.key, required this.points, required this.pendingCoins});
 
   final int points;
   final int pendingCoins;
@@ -616,8 +617,8 @@ class _CornerChip extends StatelessWidget {
   }
 }
 
-class _CustomGiftsIntro extends StatelessWidget {
-  const _CustomGiftsIntro();
+class CustomGiftsIntro extends StatelessWidget {
+  const CustomGiftsIntro({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -645,8 +646,9 @@ class _CustomGiftsIntro extends StatelessWidget {
   }
 }
 
-class _BottomBar extends StatelessWidget {
-  const _BottomBar({
+class GiftBottomBar extends StatelessWidget {
+  const GiftBottomBar({
+    super.key,
     required this.balance,
     required this.quantity,
     required this.quickQuantities,
