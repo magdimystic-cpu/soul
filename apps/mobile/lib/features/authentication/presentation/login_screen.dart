@@ -47,7 +47,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       await ref
           .read(authRepositoryProvider)
           .login(LoginRequest(email: _email.text, password: _password.text));
-      if (mounted) context.go(Routes.home);
+      if (mounted) context.go(Routes.rooms);
     } catch (error, stack) {
       if (mounted) setState(() => _failure = mapError(error, stack));
     } finally {

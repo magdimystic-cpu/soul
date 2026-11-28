@@ -20,6 +20,7 @@ String? authErrorText(AppLocalizations l10n, AuthFieldError? error) => switch (e
       AuthFieldError.passwordTooShort => l10n.validationPasswordLength(AppConstants.minPasswordLength),
       AuthFieldError.passwordTooWeak => l10n.validationPasswordStrength,
       AuthFieldError.passwordMismatch => l10n.validationPasswordMatch,
+      AuthFieldError.invalidPhone => l10n.validationPhone,
       AuthFieldError.invalidUsername =>
         l10n.validationUsername(AppConstants.minUsernameLength, AppConstants.maxUsernameLength),
     };
@@ -104,7 +105,7 @@ class AuthFailureBanner extends StatelessWidget {
               label: l10n.authContinuePreview,
               variant: SoulButtonVariant.secondary,
               icon: Icons.visibility_outlined,
-              onPressed: () => context.go(Routes.home),
+              onPressed: () => context.go(Routes.rooms),
             ),
           ],
         ],

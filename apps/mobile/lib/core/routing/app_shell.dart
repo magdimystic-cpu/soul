@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../localization/l10n.dart';
 
-/// Main navigation: Home · Discover · Voice Rooms · Messages · Profile.
+/// Main navigation: Games · Rooms · Messages · Moments · Me.
 /// Each tab keeps its own navigation stack (StatefulShellRoute.indexedStack).
 class AppShell extends StatelessWidget {
   const AppShell({super.key, required this.navigationShell});
@@ -24,14 +24,9 @@ class AppShell extends StatelessWidget {
         ),
         destinations: [
           NavigationDestination(
-            icon: const Icon(Icons.home_outlined),
-            selectedIcon: const Icon(Icons.home_rounded),
-            label: l10n.navHome,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.explore_outlined),
-            selectedIcon: const Icon(Icons.explore_rounded),
-            label: l10n.navDiscover,
+            icon: const Icon(Icons.sports_esports_outlined),
+            selectedIcon: const Icon(Icons.sports_esports_rounded),
+            label: l10n.navGames,
           ),
           NavigationDestination(
             icon: const Icon(Icons.graphic_eq_rounded),
@@ -44,9 +39,14 @@ class AppShell extends StatelessWidget {
             label: l10n.navMessages,
           ),
           NavigationDestination(
+            icon: const Icon(Icons.auto_awesome_outlined),
+            selectedIcon: const Icon(Icons.auto_awesome_rounded),
+            label: l10n.navMoments,
+          ),
+          NavigationDestination(
             icon: const Icon(Icons.person_outline_rounded),
             selectedIcon: const Icon(Icons.person_rounded),
-            label: l10n.navProfile,
+            label: l10n.navMe,
           ),
         ],
       ),

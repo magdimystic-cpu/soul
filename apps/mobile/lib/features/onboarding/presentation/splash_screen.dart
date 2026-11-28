@@ -11,7 +11,7 @@ import '../../../core/theme/soul_tokens.dart';
 import '../../../core/widgets/soul_brand.dart';
 import '../data/onboarding_store.dart';
 
-/// Brand splash: animated mark + wordmark, then onboarding (first launch) or welcome.
+/// Brand splash: animated mark + wordmark, then language → onboarding (first launch) or welcome.
 class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key, this.duration = AppConstants.splashDuration});
 
@@ -37,8 +37,12 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerPr
 
   void _continue() {
     if (!mounted) return;
-    final completed = ref.read(onboardingStoreProvider).isCompleted;
-    context.go(completed ? Routes.welcome : Routes.onboarding);
+    final store = ref.read(onboardingStoreProvider);
+    context.go(switch (store) {
+      _ when !store.isLanguageChosen => Routes.language,
+      _ when !store.isCompleted => Routes.onboarding,
+      _ => Routes.welcome,
+    });
   }
 
   @override

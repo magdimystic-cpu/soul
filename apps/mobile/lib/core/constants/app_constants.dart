@@ -27,6 +27,7 @@ abstract final class AppConstants {
 abstract final class PrefKeys {
   static const String locale = 'soul.locale';
   static const String onboardingCompleted = 'soul.onboarding_completed';
+  static const String languageChosen = 'soul.language_chosen';
 }
 
 /// Keys for sensitive values (Keychain / Android Keystore via flutter_secure_storage).

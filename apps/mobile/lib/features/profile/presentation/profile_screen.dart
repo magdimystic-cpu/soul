@@ -196,7 +196,8 @@ class _ProfileMenu extends StatelessWidget {
           for (final item in items)
             InkWell(
               borderRadius: BorderRadius.circular(SoulRadius.md),
-              onTap: () => context.push(item.route),
+              // Tab destinations switch branches; everything else opens above the tabs.
+              onTap: () => item.route == Routes.games ? context.go(item.route) : context.push(item.route),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [

@@ -62,7 +62,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
               ageConfirmed: _ageConfirmed,
             ),
           );
-      if (mounted) context.go(Routes.home);
+      if (mounted) context.go(Routes.rooms);
     } catch (error, stack) {
       if (mounted) setState(() => _failure = mapError(error, stack));
     } finally {

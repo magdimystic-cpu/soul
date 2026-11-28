@@ -27,7 +27,12 @@ class VoiceRoomsScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(l10n.roomsTitle),
         actions: [
-          if (isDemo) const Padding(padding: EdgeInsetsDirectional.only(end: 16), child: DemoBadge()),
+          if (isDemo) const Padding(padding: EdgeInsetsDirectional.only(end: 8), child: DemoBadge()),
+          IconButton(
+            tooltip: l10n.notificationsTitle,
+            icon: const Icon(Icons.notifications_none_rounded),
+            onPressed: () => context.push(Routes.notifications),
+          ),
         ],
       ),
       body: RefreshIndicator(

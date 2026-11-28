@@ -4,12 +4,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../features/agency/presentation/agency_screen.dart';
 import '../../features/authentication/presentation/login_screen.dart';
+import '../../features/authentication/presentation/phone_login_screen.dart';
 import '../../features/authentication/presentation/register_screen.dart';
 import '../../features/feed/presentation/discover_screen.dart';
 import '../../features/games/presentation/games_screen.dart';
-import '../../features/home/presentation/home_screen.dart';
 import '../../features/messages/presentation/messages_screen.dart';
 import '../../features/notifications/presentation/notifications_screen.dart';
+import '../../features/onboarding/presentation/language_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../../features/onboarding/presentation/splash_screen.dart';
 import '../../features/onboarding/presentation/welcome_screen.dart';
@@ -33,37 +34,22 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     debugLogDiagnostics: false,
     routes: [
       GoRoute(path: Routes.splash, builder: (context, state) => const SplashScreen()),
+      GoRoute(path: Routes.language, builder: (context, state) => const LanguageScreen()),
       GoRoute(path: Routes.onboarding, builder: (context, state) => const OnboardingScreen()),
       GoRoute(path: Routes.welcome, builder: (context, state) => const WelcomeScreen()),
+      GoRoute(path: Routes.phoneLogin, builder: (context, state) => const PhoneLoginScreen()),
       GoRoute(path: Routes.login, builder: (context, state) => const LoginScreen()),
       GoRoute(path: Routes.register, builder: (context, state) => const RegisterScreen()),
 
+      // Branch order must match the destinations in AppShell.
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) => AppShell(navigationShell: navigationShell),
         branches: [
-          StatefulShellBranch(
-            routes: [GoRoute(path: Routes.home, builder: (context, state) => const HomeScreen())],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(path: Routes.discover, builder: (context, state) => const DiscoverScreen()),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(path: Routes.rooms, builder: (context, state) => const VoiceRoomsScreen()),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(path: Routes.messages, builder: (context, state) => const MessagesScreen()),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(path: Routes.profile, builder: (context, state) => const ProfileScreen()),
-            ],
-          ),
+          _tab(Routes.games, const GamesScreen()),
+          _tab(Routes.rooms, const VoiceRoomsScreen()),
+          _tab(Routes.messages, const MessagesScreen()),
+          _tab(Routes.moments, const DiscoverScreen()),
+          _tab(Routes.profile, const ProfileScreen()),
         ],
       ),
 
@@ -108,13 +94,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         parentNavigatorKey: rootNavigatorKey,
         builder: (context, state) => const AgencyScreen(),
       ),
-      GoRoute(
-        path: Routes.games,
-        parentNavigatorKey: rootNavigatorKey,
-        builder: (context, state) => const GamesScreen(),
-      ),
     ],
   );
   ref.onDispose(router.dispose);
   return router;
 });
+
+StatefulShellBranch _tab(String path, Widget screen) =>
+    StatefulShellBranch(routes: [GoRoute(path: path, builder: (context, state) => screen)]);

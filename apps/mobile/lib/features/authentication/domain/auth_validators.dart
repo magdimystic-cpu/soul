@@ -2,7 +2,7 @@ import '../../../core/constants/app_constants.dart';
 
 /// Validation rules shared by login and registration (pure Dart → unit-tested).
 /// Return values are error *keys*; the UI maps them to localized strings.
-enum AuthFieldError { required, invalidEmail, passwordTooShort, passwordTooWeak, passwordMismatch, invalidUsername }
+enum AuthFieldError { required, invalidEmail, passwordTooShort, passwordTooWeak, passwordMismatch, invalidUsername, invalidPhone }
 
 abstract final class AuthValidators {
   static final RegExp _email = RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]{2,}$');
@@ -43,4 +43,42 @@ abstract final class AuthValidators {
 
   static AuthFieldError? requiredText(String? value) =>
       (value == null || value.trim().isEmpty) ? AuthFieldError.required : null;
+
+  /// National phone number (without the country code). Accepts spaces, dashes and
+  /// Arabic-Indic digits; a single leading trunk `0` is dropped.
+  static AuthFieldError? phone(String? value) {
+    final digits = PhoneNumbers.national(value ?? '');
+    if (digits.isEmpty) return AuthFieldError.required;
+    if (digits.length < 6 || digits.length > 14 || !RegExp(r'^[0-9]+$').hasMatch(digits)) {
+      return AuthFieldError.invalidPhone;
+    }
+    return null;
+  }
+}
+
+abstract final class PhoneNumbers {
+  static const _arabicIndic = '٠١٢٣٤٥٦٧٨٩';
+  static const _easternArabicIndic = '۰۱۲۳۴۵۶۷۸۹';
+
+  /// Normalizes user input to plain national digits.
+  static String national(String input) {
+    final buffer = StringBuffer();
+    for (final rune in input.runes) {
+      final char = String.fromCharCode(rune);
+      final a = _arabicIndic.indexOf(char);
+      final e = _easternArabicIndic.indexOf(char);
+      if (a >= 0) {
+        buffer.write(a);
+      } else if (e >= 0) {
+        buffer.write(e);
+      } else if (!' -()'.contains(char)) {
+        buffer.write(char);
+      }
+    }
+    final digits = buffer.toString();
+    return digits.startsWith('0') ? digits.substring(1) : digits;
+  }
+
+  /// E.164 form, e.g. `+967` + `771234567` → `+967771234567`.
+  static String e164(String dialCode, String input) => '$dialCode${national(input)}';
 }
