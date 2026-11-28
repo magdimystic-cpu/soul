@@ -67,7 +67,8 @@ jobs:
         run: |
           set -o pipefail
           echo "=== flutter test ===" >> ../../flutter-report.txt
-          flutter test --reporter expanded 2>&1 | tail -n 150 | tee -a ../../flutter-report.txt
+          # Full log (minus stack-frame lines) goes to its own file; the report keeps the tail.
+          flutter test --reporter expanded 2>&1 | tee ../../flutter-test-raw.txt | tail -n 150 | tee -a ../../flutter-report.txt
 
       - name: Build APK
         id: build
@@ -113,6 +114,7 @@ jobs:
           { echo "=== files changed by the build ==="; git status --short; git diff --stat; } >> flutter-report.txt
           # Push from a separate folder so build changes in the checkout never block it.
           rm -rf /tmp/report && mkdir /tmp/report && cp flutter-report.txt flutter-status.txt /tmp/report/
+          grep -vE '^#[0-9]+ |^<asynchronous suspension>' flutter-test-raw.txt > /tmp/report/flutter-test-full.txt 2>/dev/null || true
           cp apps/mobile/pubspec.lock /tmp/report/ 2>/dev/null || true
           cd /tmp/report
           git init -q -b ci-mobile
