@@ -1,0 +1,78 @@
+name: Backend & Admin
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['apps/mobile/**', '**/*.md']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backend-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: soul
+          POSTGRES_PASSWORD: soul-ci-password
+          POSTGRES_DB: soul
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U soul -d soul"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 3s --health-retries 12
+    env:
+      NODE_ENV: test
+      DATABASE_URL: postgresql://soul:soul-ci-password@localhost:5432/soul?schema=public
+      REDIS_URL: redis://localhost:6379/0
+      CORS_ORIGINS: http://localhost:3001
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm tokens:check
+      - run: pnpm format:check
+      - run: pnpm build:packages
+      - run: pnpm db:validate
+      - run: pnpm db:generate
+      - name: Apply the schema to a real PostgreSQL (proves it migrates)
+        run: pnpm --filter @soul/api exec prisma db push
+      - name: Initial migration SQL (published to the ci-backend branch)
+        run: pnpm --filter @soul/api exec prisma migrate diff --from-empty --to-schema prisma/schema.prisma --script > /tmp/0001_init.sql
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm test:e2e
+      - run: pnpm build
+      - run: pnpm docker:config
+      - name: Publish migration SQL
+        if: always()
+        run: |
+          git config user.name "soul-ci"
+          git config user.email "ci@users.noreply.github.com"
+          [ -s /tmp/0001_init.sql ] || exit 0
+          git switch --orphan ci-backend
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp /tmp/0001_init.sql .
+          echo "commit=${GITHUB_SHA}" > backend-status.txt
+          git add 0001_init.sql backend-status.txt
+          git commit -qm "Backend CI artifacts for ${GITHUB_SHA::7}"
+          git push -qf origin ci-backend

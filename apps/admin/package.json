@@ -1,0 +1,41 @@
+{
+  "name": "@soul/admin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SOUL admin dashboard (Next.js)",
+  "scripts": {
+    "dev": "next dev --port ${ADMIN_PORT:-3001}",
+    "build": "next build",
+    "start": "next start --port ${ADMIN_PORT:-3001}",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "hash-password": "node scripts/hash-password.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/cairo": "^5.3.0",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@soul/shared-config": "workspace:*",
+    "@soul/shared-types": "workspace:*",
+    "dotenv": "^17.4.1",
+    "jose": "^6.2.18",
+    "lucide-react": "^1.83.0",
+    "next": "15.5.29",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.7",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "15.5.29",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^4.3.5",
+    "typescript": "5.9.3",
+    "vitest": "^3.2.7"
+  }
+}

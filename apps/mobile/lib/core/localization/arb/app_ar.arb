@@ -1,0 +1,151 @@
+{
+  "@@locale": "ar",
+  "appName": "SOUL",
+  "tagline": "صوتك. عالمك.",
+  "commonContinue": "متابعة",
+  "commonSkip": "تخطي",
+  "commonNext": "التالي",
+  "commonCancel": "إلغاء",
+  "commonClose": "إغلاق",
+  "commonRetry": "إعادة المحاولة",
+  "commonSeeAll": "عرض الكل",
+  "commonComingSoon": "قريباً",
+  "commonDemoBadge": "بيانات تجريبية",
+  "commonDemoNotice": "هذا المحتوى تجريبي للعرض فقط وغير متصل بالخادم بعد.",
+  "commonLoading": "جارٍ التحميل…",
+  "commonShowPassword": "إظهار كلمة المرور",
+  "commonHidePassword": "إخفاء كلمة المرور",
+  "onboardingTitle1": "غرف صوتية مباشرة",
+  "onboardingBody1": "انضم إلى محادثات حيّة مع أشخاص يشاركونك اهتماماتك، أو افتح غرفتك الخاصة.",
+  "onboardingTitle2": "مجتمع يشبهك",
+  "onboardingBody2": "تعرّف على أصدقاء جدد، وتابع الفعاليات، وشارك لحظاتك.",
+  "onboardingTitle3": "أمانك أولاً",
+  "onboardingBody3": "أدوات حظر وإبلاغ وإعدادات خصوصية تضعك أنت في التحكم.",
+  "welcomeTitle": "أهلاً بك في SOUL",
+  "welcomeSubtitle": "صوتك. عالمك. ابدأ رحلتك الآن.",
+  "welcomeCreateAccount": "إنشاء حساب",
+  "welcomeLogin": "لدي حساب بالفعل",
+  "welcomePreview": "استكشف بوضع المعاينة",
+  "authLoginTitle": "تسجيل الدخول",
+  "authLoginSubtitle": "مرحباً بعودتك",
+  "authRegisterTitle": "إنشاء حساب",
+  "authRegisterSubtitle": "انضم إلى مجتمع SOUL",
+  "authEmail": "البريد الإلكتروني",
+  "authPassword": "كلمة المرور",
+  "authConfirmPassword": "تأكيد كلمة المرور",
+  "authUsername": "اسم المستخدم",
+  "authDisplayName": "الاسم الظاهر",
+  "authForgotPassword": "نسيت كلمة المرور؟",
+  "authLoginButton": "دخول",
+  "authRegisterButton": "إنشاء الحساب",
+  "authNoAccount": "ليس لديك حساب؟",
+  "authHaveAccount": "لديك حساب؟",
+  "authAgeConfirm": "أؤكد أن عمري 16 سنة أو أكثر",
+  "authTermsNotice": "بإنشاء حساب فأنت توافق على شروط الاستخدام وسياسة الخصوصية.",
+  "authPhaseNotice": "تسجيل الدخول الفعلي يُفعَّل في المرحلة الثانية. يمكنك المتابعة بوضع المعاينة.",
+  "authContinuePreview": "المتابعة بوضع المعاينة",
+  "validationRequired": "هذا الحقل مطلوب",
+  "validationEmail": "أدخل بريداً إلكترونياً صحيحاً",
+  "validationPasswordLength": "كلمة المرور {min} أحرف على الأقل",
+  "@validationPasswordLength": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "validationPasswordStrength": "استخدم حروفاً وأرقاماً معاً",
+  "validationPasswordMatch": "كلمتا المرور غير متطابقتين",
+  "validationUsername": "من {min} إلى {max} حرفاً: حروف إنجليزية وأرقام و _ فقط",
+  "@validationUsername": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "validationAge": "يجب تأكيد العمر للمتابعة",
+  "navHome": "الرئيسية",
+  "navDiscover": "استكشاف",
+  "navRooms": "الغرف",
+  "navMessages": "الرسائل",
+  "navProfile": "حسابي",
+  "homeGreeting": "أهلاً بك 👋",
+  "homeLiveNow": "مباشر الآن",
+  "homeOnlineFriends": "أصدقاء متصلون",
+  "homeUpcomingEvents": "فعاليات قادمة",
+  "homeStartRoom": "ابدأ غرفة",
+  "roomsTitle": "الغرف الصوتية",
+  "roomsSearchHint": "ابحث عن غرفة أو موضوع",
+  "roomsCategoryAll": "الكل",
+  "roomsCategoryChat": "دردشة",
+  "roomsCategoryMusic": "موسيقى",
+  "roomsCategoryLearning": "تعلّم",
+  "roomsCategoryGaming": "ألعاب",
+  "roomsListeners": "{count} مستمع",
+  "@roomsListeners": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "roomsSpeakers": "المتحدثون",
+  "roomsHost": "المضيف",
+  "roomsLive": "مباشر",
+  "roomsJoin": "انضمام للغرفة",
+  "roomsJoinPhaseNotice": "الصوت المباشر يُفعَّل في مرحلة الغرف الصوتية.",
+  "roomsSendGift": "إرسال هدية",
+  "roomsNotFound": "هذه الغرفة غير موجودة",
+  "giftsTitle": "الهدايا",
+  "giftsCoins": "{count} عملة",
+  "@giftsCoins": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "discoverTitle": "استكشاف",
+  "discoverTrending": "الأكثر تفاعلاً",
+  "discoverEvents": "الفعاليات",
+  "messagesTitle": "الرسائل",
+  "messagesEmptyTitle": "لا توجد رسائل بعد",
+  "messagesEmptyBody": "ابدأ محادثة مع أصدقائك من صفحاتهم الشخصية.",
+  "notificationsTitle": "الإشعارات",
+  "notificationsEmpty": "لا توجد إشعارات جديدة",
+  "profileTitle": "حسابي",
+  "profileFollowers": "متابِع",
+  "profileFriends": "صديق",
+  "profileRooms": "غرفة",
+  "profileEdit": "تعديل الملف",
+  "profileGiftsReceived": "هدايا مستلمة",
+  "settingsTitle": "الإعدادات",
+  "settingsLanguage": "اللغة",
+  "settingsLanguageArabic": "العربية",
+  "settingsLanguageEnglish": "English",
+  "settingsTheme": "المظهر",
+  "settingsThemeDark": "داكن",
+  "settingsThemeLightSoon": "الفاتح قريباً",
+  "settingsPrivacy": "الخصوصية والأمان",
+  "settingsNotifications": "الإشعارات",
+  "settingsAbout": "عن SOUL",
+  "settingsVersion": "الإصدار {version}",
+  "@settingsVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsLogout": "تسجيل الخروج",
+  "settingsLogoutConfirm": "هل تريد الخروج من وضع المعاينة؟",
+  "errorGeneric": "حدث خطأ غير متوقع. حاول مرة أخرى.",
+  "errorNetwork": "تعذّر الاتصال. تحقّق من الإنترنت وحاول مرة أخرى.",
+  "errorServer": "الخادم غير متاح حالياً. حاول لاحقاً.",
+  "errorUnauthorized": "انتهت الجلسة. سجّل الدخول مرة أخرى.",
+  "errorNotAvailable": "هذه الخدمة غير متاحة بعد."
+}

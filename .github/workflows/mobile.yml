@@ -1,0 +1,135 @@
+name: Mobile (Flutter)
+
+# Runs on every push. Produces an installable Android APK and publishes it as the
+# "preview" release, so it can be downloaded and installed straight from a phone.
+on:
+  push:
+    branches: [main]
+    paths: ['apps/mobile/**', '.github/workflows/mobile.yml']
+  workflow_dispatch:
+    inputs:
+      ios:
+        description: 'Also verify the iOS build (macOS runner, uses more minutes)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mobile-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Flutter version
+        run: flutter --version | tee ../../flutter-report.txt
+
+      - name: Install packages (+ generate localizations)
+        run: flutter pub get 2>&1 | tee -a ../../flutter-report.txt
+
+      - name: Generate models (freezed / json_serializable)
+        run: dart run build_runner build --delete-conflicting-outputs 2>&1 | tail -n 40 | tee -a ../../flutter-report.txt
+
+      - name: Analyze
+        id: analyze
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          echo "=== flutter analyze ===" >> ../../flutter-report.txt
+          flutter analyze --no-fatal-infos 2>&1 | tee -a ../../flutter-report.txt
+
+      - name: Test
+        id: test
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          echo "=== flutter test ===" >> ../../flutter-report.txt
+          flutter test --reporter expanded 2>&1 | tail -n 150 | tee -a ../../flutter-report.txt
+
+      - name: Build APK
+        id: build
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          echo "=== flutter build apk ===" >> ../../flutter-report.txt
+          flutter build apk --release --dart-define=SOUL_ENV=preview 2>&1 | tail -n 80 | tee -a ../../flutter-report.txt
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "analyze=${{ steps.analyze.outcome }}"
+            echo "test=${{ steps.test.outcome }}"
+            echo "build=${{ steps.build.outcome }}"
+            echo "commit=${{ github.sha }}"
+          } | tee ../../flutter-status.txt
+
+      - name: Publish APK as the "preview" release
+        if: steps.build.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: .
+        run: |
+          cp apps/mobile/build/app/outputs/flutter-apk/app-release.apk SOUL-preview.apk
+          gh release delete preview --yes --cleanup-tag || true
+          gh release create preview SOUL-preview.apk \
+            --title "SOUL preview (${GITHUB_SHA::7})" \
+            --notes "Preview build for testing. Demo data only — not for distribution." \
+            --prerelease
+
+      # Publishes the report to the `ci-mobile` branch so problems can be read and fixed
+      # without opening the Actions UI. Runs last: it replaces the working tree.
+      - name: Publish report
+        if: always()
+        working-directory: .
+        run: |
+          git config user.name "soul-ci"
+          git config user.email "ci@users.noreply.github.com"
+          mkdir -p /tmp/report && cp flutter-report.txt flutter-status.txt /tmp/report/
+          git switch --orphan ci-mobile
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp /tmp/report/* .
+          git add flutter-report.txt flutter-status.txt
+          git commit -qm "Flutter CI report for ${GITHUB_SHA::7}"
+          git push -qf origin ci-mobile
+
+      - name: Fail the job if a check failed
+        if: steps.analyze.outcome != 'success' || steps.test.outcome != 'success' || steps.build.outcome != 'success'
+        run: exit 1
+
+  ios:
+    if: github.event_name == 'workflow_dispatch' && inputs.ios
+    runs-on: macos-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: dart run build_runner build --delete-conflicting-outputs
+      - name: Build iOS (no code signing)
+        run: flutter build ios --debug --no-codesign

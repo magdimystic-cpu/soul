@@ -1,0 +1,10 @@
+node_modules
+dist
+.next
+coverage
+pnpm-lock.yaml
+apps/mobile
+apps/api/src/generated
+docs/design-system/brand/*.svg
+*.png
+apps/admin/src/styles/tokens.generated.css

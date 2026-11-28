@@ -1,0 +1,38 @@
+{
+  "name": "soul",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SOUL — Your Voice. Your World. Social voice-chat platform monorepo.",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "build:packages": "pnpm --filter @soul/shared-config --filter @soul/shared-types run build",
+    "build": "pnpm build:packages && pnpm --filter @soul/api --filter @soul/admin run build",
+    "dev:api": "pnpm --filter @soul/api run start:dev",
+    "dev:admin": "pnpm --filter @soul/admin run dev",
+    "start:api": "pnpm --filter @soul/api run start:prod",
+    "start:admin": "pnpm --filter @soul/admin run start",
+    "lint": "pnpm -r --if-present run lint",
+    "typecheck": "pnpm -r --if-present run typecheck",
+    "test": "pnpm -r --if-present run test",
+    "test:e2e": "pnpm --filter @soul/api run test:e2e",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "tokens": "node scripts/generate-tokens.mjs",
+    "tokens:check": "node scripts/generate-tokens.mjs --check",
+    "db:generate": "pnpm --filter @soul/api run prisma:generate",
+    "db:validate": "pnpm --filter @soul/api run prisma:validate",
+    "db:migrate": "pnpm --filter @soul/api run prisma:migrate",
+    "docker:up": "docker compose -f infrastructure/docker/docker-compose.yml --env-file .env up -d",
+    "docker:down": "docker compose -f infrastructure/docker/docker-compose.yml --env-file .env down",
+    "docker:config": "docker compose -f infrastructure/docker/docker-compose.yml --env-file .env.example config --quiet",
+    "doctor": "bash scripts/doctor.sh",
+    "verify": "bash scripts/verify.sh"
+  },
+  "devDependencies": {
+    "prettier": "3.6.2"
+  }
+}

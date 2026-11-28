@@ -1,0 +1,12 @@
+packages:
+  - 'apps/api'
+  - 'apps/admin'
+  - 'packages/*'
+
+onlyBuiltDependencies:
+  - '@nestjs/core'
+  - '@prisma/engines'
+  - 'prisma'
+  - 'sharp'
+  - 'unrs-resolver'
+  - '@tailwindcss/oxide'

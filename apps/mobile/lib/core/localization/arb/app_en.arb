@@ -1,0 +1,151 @@
+{
+  "@@locale": "en",
+  "appName": "SOUL",
+  "tagline": "Your Voice. Your World.",
+  "commonContinue": "Continue",
+  "commonSkip": "Skip",
+  "commonNext": "Next",
+  "commonCancel": "Cancel",
+  "commonClose": "Close",
+  "commonRetry": "Try again",
+  "commonSeeAll": "See all",
+  "commonComingSoon": "Coming soon",
+  "commonDemoBadge": "Demo data",
+  "commonDemoNotice": "This content is demo data for preview only and is not connected to the server yet.",
+  "commonLoading": "Loading…",
+  "commonShowPassword": "Show password",
+  "commonHidePassword": "Hide password",
+  "onboardingTitle1": "Live voice rooms",
+  "onboardingBody1": "Join live conversations with people who share your interests, or open your own room.",
+  "onboardingTitle2": "A community like you",
+  "onboardingBody2": "Meet new friends, follow events and share your moments.",
+  "onboardingTitle3": "Your safety first",
+  "onboardingBody3": "Block, report and privacy controls keep you in charge.",
+  "welcomeTitle": "Welcome to SOUL",
+  "welcomeSubtitle": "Your Voice. Your World. Start your journey now.",
+  "welcomeCreateAccount": "Create account",
+  "welcomeLogin": "I already have an account",
+  "welcomePreview": "Explore in preview mode",
+  "authLoginTitle": "Sign in",
+  "authLoginSubtitle": "Welcome back",
+  "authRegisterTitle": "Create account",
+  "authRegisterSubtitle": "Join the SOUL community",
+  "authEmail": "Email",
+  "authPassword": "Password",
+  "authConfirmPassword": "Confirm password",
+  "authUsername": "Username",
+  "authDisplayName": "Display name",
+  "authForgotPassword": "Forgot password?",
+  "authLoginButton": "Sign in",
+  "authRegisterButton": "Create account",
+  "authNoAccount": "No account yet?",
+  "authHaveAccount": "Have an account?",
+  "authAgeConfirm": "I confirm I am 16 years or older",
+  "authTermsNotice": "By creating an account you agree to the Terms of Use and Privacy Policy.",
+  "authPhaseNotice": "Real sign-in is enabled in Phase 02. You can continue in preview mode.",
+  "authContinuePreview": "Continue in preview mode",
+  "validationRequired": "This field is required",
+  "validationEmail": "Enter a valid email address",
+  "validationPasswordLength": "Password must be at least {min} characters",
+  "@validationPasswordLength": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "validationPasswordStrength": "Use both letters and numbers",
+  "validationPasswordMatch": "Passwords do not match",
+  "validationUsername": "{min}–{max} characters: English letters, digits and _ only",
+  "@validationUsername": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "validationAge": "Please confirm your age to continue",
+  "navHome": "Home",
+  "navDiscover": "Discover",
+  "navRooms": "Rooms",
+  "navMessages": "Messages",
+  "navProfile": "Profile",
+  "homeGreeting": "Welcome back 👋",
+  "homeLiveNow": "Live now",
+  "homeOnlineFriends": "Friends online",
+  "homeUpcomingEvents": "Upcoming events",
+  "homeStartRoom": "Start a room",
+  "roomsTitle": "Voice Rooms",
+  "roomsSearchHint": "Search rooms or topics",
+  "roomsCategoryAll": "All",
+  "roomsCategoryChat": "Chat",
+  "roomsCategoryMusic": "Music",
+  "roomsCategoryLearning": "Learning",
+  "roomsCategoryGaming": "Gaming",
+  "roomsListeners": "{count} listening",
+  "@roomsListeners": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "roomsSpeakers": "Speakers",
+  "roomsHost": "Host",
+  "roomsLive": "Live",
+  "roomsJoin": "Join room",
+  "roomsJoinPhaseNotice": "Live audio is enabled in the voice-rooms phase.",
+  "roomsSendGift": "Send a gift",
+  "roomsNotFound": "This room does not exist",
+  "giftsTitle": "Gifts",
+  "giftsCoins": "{count} coins",
+  "@giftsCoins": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "discoverTitle": "Discover",
+  "discoverTrending": "Trending",
+  "discoverEvents": "Events",
+  "messagesTitle": "Messages",
+  "messagesEmptyTitle": "No messages yet",
+  "messagesEmptyBody": "Start a conversation with friends from their profiles.",
+  "notificationsTitle": "Notifications",
+  "notificationsEmpty": "No new notifications",
+  "profileTitle": "Profile",
+  "profileFollowers": "Followers",
+  "profileFriends": "Friends",
+  "profileRooms": "Rooms",
+  "profileEdit": "Edit profile",
+  "profileGiftsReceived": "Gifts received",
+  "settingsTitle": "Settings",
+  "settingsLanguage": "Language",
+  "settingsLanguageArabic": "العربية",
+  "settingsLanguageEnglish": "English",
+  "settingsTheme": "Theme",
+  "settingsThemeDark": "Dark",
+  "settingsThemeLightSoon": "Light coming soon",
+  "settingsPrivacy": "Privacy & safety",
+  "settingsNotifications": "Notifications",
+  "settingsAbout": "About SOUL",
+  "settingsVersion": "Version {version}",
+  "@settingsVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsLogout": "Sign out",
+  "settingsLogoutConfirm": "Leave preview mode?",
+  "errorGeneric": "Something went wrong. Please try again.",
+  "errorNetwork": "Can't connect. Check your internet and try again.",
+  "errorServer": "The server is unavailable right now. Try again later.",
+  "errorUnauthorized": "Your session expired. Please sign in again.",
+  "errorNotAvailable": "This service is not available yet."
+}

@@ -1,0 +1,71 @@
+@import 'tailwindcss';
+@import './tokens.generated.css';
+
+/* Map SOUL tokens into Tailwind utilities: bg-soul-card, text-soul-gold, border-soul-border… */
+@theme inline {
+  --color-soul-bg: var(--soul-primary-background);
+  --color-soul-bg2: var(--soul-secondary-background);
+  --color-soul-card: var(--soul-card-background);
+  --color-soul-purple: var(--soul-primary-purple);
+  --color-soul-glow: var(--soul-purple-glow);
+  --color-soul-gold: var(--soul-accent-gold);
+  --color-soul-gold-deep: var(--soul-gold-deep);
+  --color-soul-text: var(--soul-primary-text);
+  --color-soul-muted: var(--soul-secondary-text);
+  --color-soul-border: var(--soul-border);
+  --color-soul-success: var(--soul-success);
+  --color-soul-error: var(--soul-error);
+  --font-sans: 'Inter Variable', 'Cairo Variable', system-ui, sans-serif;
+  --font-arabic: 'Cairo Variable', 'Inter Variable', system-ui, sans-serif;
+  --radius-soul: var(--soul-radius-lg);
+}
+
+html {
+  color-scheme: dark;
+  background: var(--soul-primary-background);
+  color: var(--soul-primary-text);
+}
+
+html[lang='ar'] body {
+  font-family: var(--font-arabic);
+}
+
+body {
+  min-height: 100dvh;
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgb(107 79 168 / 0.18), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgb(230 199 122 / 0.06), transparent 60%),
+    var(--soul-primary-background);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--soul-accent-gold);
+  outline-offset: 2px;
+}
+
+.soul-card {
+  background: var(--soul-card-background);
+  border: 1px solid var(--soul-border);
+  border-radius: var(--soul-radius-lg);
+}
+
+.soul-gradient {
+  background: var(--soul-gradient-brand);
+}
+
+.soul-gold-text {
+  background: var(--soul-gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

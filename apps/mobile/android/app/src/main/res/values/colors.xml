@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Mirrors packages/shared-config/tokens/soul.tokens.json (dark palette). -->
+    <color name="soul_background">#100D20</color>
+    <color name="soul_purple">#302052</color>
+    <color name="ic_launcher_background">#302052</color>
+</resources>

@@ -1,0 +1,55 @@
+/* GENERATED FILE — do not edit. Source: packages/shared-config/tokens/soul.tokens.json */
+:root,
+[data-theme='dark'] {
+  --soul-primary-background: #100D20;
+  --soul-secondary-background: #171326;
+  --soul-card-background: #211A32;
+  --soul-primary-purple: #302052;
+  --soul-accent-gold: #E6C77A;
+  --soul-primary-text: #F4F0FA;
+  --soul-secondary-text: #AFA5C5;
+  --soul-border: #45365D;
+  --soul-success: #55C99A;
+  --soul-error: #EF6B78;
+  --soul-purple-glow: #6B4FA8;
+  --soul-gold-deep: #B8934A;
+  --soul-overlay: #0A0814;
+}
+
+[data-theme='light'] {
+  --soul-primary-background: #F7F4FC;
+  --soul-secondary-background: #EFEAF8;
+  --soul-card-background: #FFFFFF;
+  --soul-primary-purple: #302052;
+  --soul-accent-gold: #9A7426;
+  --soul-primary-text: #1A1430;
+  --soul-secondary-text: #5E5478;
+  --soul-border: #D9D0EA;
+  --soul-success: #1F8A5F;
+  --soul-error: #C23847;
+  --soul-purple-glow: #6B4FA8;
+  --soul-gold-deep: #7A5A1A;
+  --soul-overlay: #1A1430;
+}
+
+:root {
+  --soul-space-xxs: 2px;
+  --soul-space-xs: 4px;
+  --soul-space-sm: 8px;
+  --soul-space-md: 12px;
+  --soul-space-lg: 16px;
+  --soul-space-xl: 24px;
+  --soul-space-xxl: 32px;
+  --soul-space-xxxl: 48px;
+  --soul-radius-sm: 8px;
+  --soul-radius-md: 12px;
+  --soul-radius-lg: 16px;
+  --soul-radius-xl: 24px;
+  --soul-radius-pill: 999px;
+  --soul-gradient-brand: linear-gradient(135deg, #302052, #6B4FA8);
+  --soul-gradient-night: linear-gradient(135deg, #100D20, #211A32);
+  --soul-gradient-gold: linear-gradient(135deg, #E6C77A, #B8934A);
+  --soul-motion-fast: 150ms;
+  --soul-motion-normal: 250ms;
+  --soul-motion-slow: 400ms;
+}
