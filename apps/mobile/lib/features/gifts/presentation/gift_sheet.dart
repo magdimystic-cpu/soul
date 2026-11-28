@@ -434,14 +434,18 @@ class GiftLevelBar extends StatelessWidget {
             ),
           ),
           const SizedBox(width: SoulSpacing.sm),
-          OutlinedButton(
-            style: OutlinedButton.styleFrom(
-              foregroundColor: colors.gold,
-              side: BorderSide(color: colors.gold.withValues(alpha: 0.5)),
-              visualDensity: VisualDensity.compact,
+          SizedBox(
+            width: 112,
+            child: OutlinedButton(
+              style: OutlinedButton.styleFrom(
+                foregroundColor: colors.gold,
+                side: BorderSide(color: colors.gold.withValues(alpha: 0.5)),
+                visualDensity: VisualDensity.compact,
+                minimumSize: const Size(112, 36),
+              ),
+              onPressed: () => showSoulNotice(context, l10n.commonComingSoon),
+              child: Text(l10n.giftsMyPrivileges, maxLines: 1, overflow: TextOverflow.ellipsis),
             ),
-            onPressed: () => showSoulNotice(context, l10n.commonComingSoon),
-            child: Text(l10n.giftsMyPrivileges),
           ),
         ],
       ),
@@ -723,14 +727,19 @@ class GiftBottomBar extends StatelessWidget {
           for (final q in quickQuantities) qty('$q', quantity == q, () => onQuantity(q)),
           qty(custom ? '$quantity' : l10n.giftsOther, custom, onOtherQuantity),
           const SizedBox(width: SoulSpacing.xs),
-          FilledButton(
-            style: FilledButton.styleFrom(
-              backgroundColor: const Color(0xFF8A2BE2),
-              foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(SoulRadius.md)),
+          SizedBox(
+            width: 76,
+            child: FilledButton(
+              style: FilledButton.styleFrom(
+                minimumSize: const Size(76, 40),
+                padding: const EdgeInsets.symmetric(horizontal: SoulSpacing.sm),
+                backgroundColor: const Color(0xFF8A2BE2),
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(SoulRadius.md)),
+              ),
+              onPressed: onSend,
+              child: Text(l10n.giftsSend, maxLines: 1, overflow: TextOverflow.ellipsis),
             ),
-            onPressed: onSend,
-            child: Text(l10n.giftsSend),
           ),
         ],
       ),
