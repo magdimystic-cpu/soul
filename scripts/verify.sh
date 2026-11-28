@@ -22,7 +22,7 @@ step "Docker Compose config";         pnpm docker:config
 if command -v flutter >/dev/null 2>&1; then
   pushd apps/mobile >/dev/null
   step "Flutter pub get";             flutter pub get
-  step "Flutter code generation";     dart run build_runner build --delete-conflicting-outputs
+  step "Flutter code generation";     dart run build_runner build
   step "Dart format";                 dart format --output=none --set-exit-if-changed lib test
   step "Flutter analyze";             flutter analyze
   step "Flutter tests";               flutter test

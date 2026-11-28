@@ -20,7 +20,7 @@ pnpm docker:up                  # PostgreSQL + Redis
 pnpm db:migrate --name init     # first migration
 pnpm dev:api                    # http://localhost:3000/api/v1/health · docs: /docs
 pnpm dev:admin                  # http://localhost:3001
-cd apps/mobile && flutter pub get && dart run build_runner build -d && flutter run
+cd apps/mobile && flutter pub get && dart run build_runner build && flutter run
 ```
 
 Full guide: [`docs/development`](docs/development/README.md) · Environment check: `pnpm doctor` ·

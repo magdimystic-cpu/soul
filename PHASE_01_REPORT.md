@@ -119,7 +119,7 @@ pnpm db:migrate --name init                # first migration (needs internet onc
 pnpm dev:api                               # API  → http://localhost:3000/api/v1/health · /docs
 pnpm dev:admin                             # Admin → http://localhost:3001
 pnpm --filter @soul/admin hash-password "<password>"   # value for ADMIN_BOOTSTRAP_PASSWORD_HASH
-cd apps/mobile && flutter pub get && dart run build_runner build -d && flutter run \
+cd apps/mobile && flutter pub get && dart run build_runner build && flutter run \
   --dart-define=SOUL_API_URL=http://10.0.2.2:3000
 pnpm verify                                # full verification (includes Flutter when installed)
 ```

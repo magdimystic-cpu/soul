@@ -42,7 +42,8 @@ class HomeScreen extends ConsumerWidget {
           child: RefreshIndicator(
             onRefresh: () async {
               ref.invalidate(onlineFriendsProvider);
-              await ref.refresh(homeFeedProvider.future);
+              ref.invalidate(homeFeedProvider);
+              await ref.read(homeFeedProvider.future);
             },
             child: ListView(
               padding: const EdgeInsets.only(bottom: SoulSpacing.xxl),

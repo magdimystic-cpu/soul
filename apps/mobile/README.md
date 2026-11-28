@@ -16,7 +16,7 @@ Android + iOS client. Arabic (RTL) first, English (LTR) second, dark theme by de
 ```bash
 cd apps/mobile
 flutter pub get                                            # also generates localizations (gen-l10n)
-dart run build_runner build --delete-conflicting-outputs   # freezed + json_serializable models
+dart run build_runner build   # freezed + json_serializable models
 flutter analyze
 flutter test
 flutter run --dart-define=SOUL_API_URL=http://10.0.2.2:3000   # Android emulator → host API

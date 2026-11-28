@@ -136,7 +136,7 @@ class SectionHeader extends StatelessWidget {
       child: Row(
         children: [
           Expanded(child: Text(title, style: Theme.of(context).textTheme.titleLarge)),
-          if (trailing != null) trailing!,
+          ?trailing,
           if (actionLabel != null && onAction != null)
             TextButton(onPressed: onAction, child: Text(actionLabel!)),
         ],

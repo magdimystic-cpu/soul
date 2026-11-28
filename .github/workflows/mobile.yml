@@ -51,7 +51,7 @@ jobs:
         run: flutter pub get 2>&1 | tee -a ../../flutter-report.txt
 
       - name: Generate models (freezed / json_serializable)
-        run: dart run build_runner build --delete-conflicting-outputs 2>&1 | tail -n 40 | tee -a ../../flutter-report.txt
+        run: dart run build_runner build 2>&1 | tail -n 40 | tee -a ../../flutter-report.txt
 
       - name: Analyze
         id: analyze
@@ -113,6 +113,7 @@ jobs:
           { echo "=== files changed by the build ==="; git status --short; git diff --stat; } >> flutter-report.txt
           # Push from a separate folder so build changes in the checkout never block it.
           rm -rf /tmp/report && mkdir /tmp/report && cp flutter-report.txt flutter-status.txt /tmp/report/
+          cp apps/mobile/pubspec.lock /tmp/report/ 2>/dev/null || true
           cd /tmp/report
           git init -q -b ci-mobile
           git config user.name "soul-ci" && git config user.email "ci@users.noreply.github.com"
@@ -137,6 +138,6 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - run: dart run build_runner build --delete-conflicting-outputs
+      - run: dart run build_runner build
       - name: Build iOS (no code signing)
         run: flutter build ios --debug --no-codesign

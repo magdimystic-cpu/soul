@@ -40,7 +40,8 @@ class DiscoverScreen extends ConsumerWidget {
       body: RefreshIndicator(
         onRefresh: () async {
           ref.invalidate(upcomingEventsProvider);
-          await ref.refresh(trendingPostsProvider.future);
+          ref.invalidate(trendingPostsProvider);
+          await ref.read(trendingPostsProvider.future);
         },
         child: ListView(
           padding: const EdgeInsets.all(SoulSpacing.lg),
