@@ -26,5 +26,6 @@ void main() {
   test('dial code flags are regional-indicator emoji', () {
     expect(DialCodes.yemen.flag, '🇾🇪');
     expect(DialCodes.all.map((c) => c.isoCode).toSet().length, DialCodes.all.length);
+    expect(DialCodes.all.length, greaterThanOrEqualTo(50));
   });
 }

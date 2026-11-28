@@ -11,7 +11,7 @@ import '../../../core/widgets/soul_badges.dart';
 import '../../../core/widgets/soul_brand.dart';
 import '../../../core/widgets/soul_feedback.dart';
 import '../../../core/widgets/soul_states.dart';
-import '../../gifts/domain/gift.dart';
+import '../../gifts/domain/gift_send.dart';
 import '../../gifts/presentation/gift_sheet.dart';
 import '../../store/data/demo_store_repository.dart';
 import '../data/demo_room_activity.dart';
@@ -114,9 +114,26 @@ class _LiveRoomState extends State<_LiveRoom> {
     ));
   }
 
-  void _sendGift(Gift gift) {
+  List<GiftRecipient> get _recipients => [
+        for (var i = 0; i < widget.room.speakers.length; i++)
+          GiftRecipient(
+            id: widget.room.speakers[i].id,
+            displayName: widget.room.speakers[i].displayName,
+            seat: i + 1,
+            frameId: widget.room.speakers[i].frameId,
+          ),
+      ];
+
+  void _sendGift(GiftSendRequest request) {
+    final l10n = context.l10n;
     final language = Localizations.localeOf(context).languageCode;
-    final receiver = widget.room.host?.displayName ?? widget.room.title;
+    final gift = request.gift;
+    final receiver = switch (request.target) {
+      GiftTarget.allInRoom => l10n.giftsAllRoom,
+      GiftTarget.allOnMic => l10n.giftsAllMic,
+      GiftTarget.selected => request.recipients.map((r) => r.displayName).join('، '),
+    };
+    final name = gift.localizedName(language);
     final message = RoomMessage(
       id: 'gift-${_localId++}',
       kind: RoomMessageKind.gift,
@@ -124,7 +141,7 @@ class _LiveRoomState extends State<_LiveRoom> {
       vipLevel: 3,
       level: 12,
       giftEmoji: gift.emoji,
-      giftName: gift.localizedName(language),
+      giftName: request.quantity > 1 ? '$name ×${request.quantity}' : name,
       receiverName: receiver,
     );
     _add(message);
@@ -165,7 +182,12 @@ class _LiveRoomState extends State<_LiveRoom> {
                   setState(() => _micOn = !_micOn);
                   showSoulNotice(context, l10n.roomsJoinPhaseNotice);
                 },
-                onGift: () => showGiftSheet(context, onSend: _sendGift),
+                onGift: () => showGiftSheet(
+                  context,
+                  recipients: _recipients,
+                  roomAudienceCount: room.audienceCount,
+                  onSend: _sendGift,
+                ),
               ),
             ],
           ),

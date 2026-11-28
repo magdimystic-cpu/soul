@@ -162,10 +162,6 @@
   "errorServer": "The server is unavailable right now. Try again later.",
   "errorUnauthorized": "Your session expired. Please sign in again.",
   "errorNotAvailable": "This service is not available yet.",
-  "giftsTierCommon": "Classic",
-  "giftsTierPremium": "Premium",
-  "giftsTierLuxury": "Luxury",
-  "giftsTierLegendary": "Legendary",
   "giftsApproxUsd": "≈ {usd} USD",
   "@giftsApproxUsd": {
     "placeholders": {
@@ -284,5 +280,58 @@
   "bannerFestTitle": "SOUL Stars Festival",
   "bannerFestBody": "Weekly events and prizes for the most active rooms.",
   "bannerGiftTitle": "Entry gift",
-  "bannerGiftBody": "Stay in a room for one minute and collect your daily gift."
+  "bannerGiftBody": "Stay in a room for one minute and collect your daily gift.",
+  "giftsTabGift": "Gifts",
+  "giftsTabPrivilege": "Privilege",
+  "giftsTabCustom": "Custom",
+  "giftsTabRelationship": "Relationship",
+  "giftsTabProps": "Props",
+  "giftsTabCountry": "Countries",
+  "giftsAllRoom": "Everyone",
+  "giftsAllMic": "All on mic",
+  "giftsMyPrivileges": "My privileges",
+  "giftsLevelUpAfter": "You reach Lv.{level} after sending",
+  "@giftsLevelUpAfter": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "giftsToNextLevel": "{coins} coins to Lv.{level}",
+  "@giftsToNextLevel": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "giftsOther": "Other",
+  "giftsSend": "Send",
+  "giftsQuantityTitle": "How many?",
+  "giftsPickGift": "Pick a gift first.",
+  "giftsPickRecipient": "Choose who receives the gift.",
+  "giftsVipOnly": "This gift is for VIP{level} and above.",
+  "@giftsVipOnly": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "giftsNotEnough": "Not enough coins. Top up in your wallet.",
+  "giftsDays": "{days, plural, =1{1 day} other{{days} days}}",
+  "@giftsDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "giftsCustomTitle": "A gift with your name and photo",
+  "giftsCustomBody": "Design your own gift that shows in every room. Each one is reviewed before it goes live to keep SOUL safe and respectful.",
+  "giftsCustomAction": "Design your gift"
 }

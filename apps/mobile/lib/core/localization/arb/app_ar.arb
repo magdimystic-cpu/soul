@@ -162,10 +162,6 @@
   "errorServer": "الخادم غير متاح حالياً. حاول لاحقاً.",
   "errorUnauthorized": "انتهت الجلسة. سجّل الدخول مرة أخرى.",
   "errorNotAvailable": "هذه الخدمة غير متاحة بعد.",
-  "giftsTierCommon": "عادية",
-  "giftsTierPremium": "مميزة",
-  "giftsTierLuxury": "فاخرة",
-  "giftsTierLegendary": "أسطورية",
   "giftsApproxUsd": "≈ {usd} دولار",
   "@giftsApproxUsd": {
     "placeholders": {
@@ -284,5 +280,58 @@
   "bannerFestTitle": "مهرجان نجوم SOUL",
   "bannerFestBody": "فعاليات أسبوعية وجوائز للغرف الأكثر نشاطاً.",
   "bannerGiftTitle": "هدية الدخول",
-  "bannerGiftBody": "ادخل غرفة دقيقة واحدة واستلم هديتك اليومية."
+  "bannerGiftBody": "ادخل غرفة دقيقة واحدة واستلم هديتك اليومية.",
+  "giftsTabGift": "هدايا",
+  "giftsTabPrivilege": "امتيازات",
+  "giftsTabCustom": "مخصصة",
+  "giftsTabRelationship": "علاقات",
+  "giftsTabProps": "أدوات",
+  "giftsTabCountry": "دول",
+  "giftsAllRoom": "الكل في الغرفة",
+  "giftsAllMic": "كل المايكات",
+  "giftsMyPrivileges": "امتيازاتي",
+  "giftsLevelUpAfter": "ترتقي لـ Lv.{level} بعد الإرسال",
+  "@giftsLevelUpAfter": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "giftsToNextLevel": "باقي {coins} كوينز للوصول لـ Lv.{level}",
+  "@giftsToNextLevel": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "giftsOther": "أخرى",
+  "giftsSend": "إرسال",
+  "giftsQuantityTitle": "كم العدد؟",
+  "giftsPickGift": "اختر هدية أولاً.",
+  "giftsPickRecipient": "اختر لمن ترسل الهدية.",
+  "giftsVipOnly": "هذي الهدية لأعضاء VIP{level} وفوق.",
+  "@giftsVipOnly": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "giftsNotEnough": "رصيدك ما يكفي. اشحن كوينز من المحفظة.",
+  "giftsDays": "{days, plural, =1{يوم} =2{يومين} few{{days} أيام} other{{days} يوم}}",
+  "@giftsDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "giftsCustomTitle": "هدية باسمك وصورتك",
+  "giftsCustomBody": "صمّم هدية خاصة فيك تظهر في كل الغرف. كل هدية تُراجَع قبل النشر عشان تكون آمنة ومحترمة.",
+  "giftsCustomAction": "صمّم هديتك"
 }

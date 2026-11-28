@@ -13,6 +13,7 @@ import '../../../core/widgets/soul_text_field.dart';
 import '../data/api_auth_repository.dart';
 import '../domain/auth_repository.dart';
 import '../domain/auth_validators.dart';
+import '../../../core/constants/countries.dart';
 import '../domain/dial_codes.dart';
 import 'auth_form_support.dart';
 
@@ -28,7 +29,7 @@ class PhoneLoginScreen extends ConsumerStatefulWidget {
 class _PhoneLoginScreenState extends ConsumerState<PhoneLoginScreen> {
   final _formKey = GlobalKey<FormState>();
   final _number = TextEditingController();
-  DialCode _country = DialCodes.yemen;
+  Country _country = DialCodes.yemen;
   bool _submitting = false;
   Failure? _failure;
 
@@ -84,16 +85,20 @@ class _PhoneLoginScreenState extends ConsumerState<PhoneLoginScreen> {
                     border: Border.all(color: colors.border),
                   ),
                   child: DropdownButtonHideUnderline(
-                    child: DropdownButton<DialCode>(
+                    child: DropdownButton<Country>(
                       value: _country,
                       dropdownColor: colors.card,
-                      menuMaxHeight: 360,
+                      menuMaxHeight: 420,
+                      // Closed: flag + code. Open: flag, code and country name.
+                      selectedItemBuilder: (context) => [
+                        for (final code in DialCodes.all) Center(child: Text('${code.flag}  ${code.dialCode}')),
+                      ],
                       borderRadius: BorderRadius.circular(SoulRadius.md),
                       items: [
                         for (final code in DialCodes.all)
                           DropdownMenuItem(
                             value: code,
-                            child: Text('${code.flag}  ${code.dialCode}'),
+                            child: Text('${code.flag}  ${code.dialCode}  ${code.localizedName(Localizations.localeOf(context).languageCode)}'),
                           ),
                       ],
                       onChanged: (code) => setState(() => _country = code ?? _country),
