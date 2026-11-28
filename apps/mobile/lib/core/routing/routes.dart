@@ -16,6 +16,8 @@ abstract final class Routes {
   // Full-screen routes above the tabs.
   static const roomPreviewPattern = '/room/:roomId';
   static String roomPreview(String roomId) => '/room/${Uri.encodeComponent(roomId)}';
+  static const roomLivePattern = '/room/:roomId/live';
+  static String roomLive(String roomId) => '/room/${Uri.encodeComponent(roomId)}/live';
   static const notifications = '/notifications';
   static const settings = '/settings';
   static const wallet = '/wallet';

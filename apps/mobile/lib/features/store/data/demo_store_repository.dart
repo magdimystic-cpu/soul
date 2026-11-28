@@ -6,7 +6,8 @@ import '../domain/avatar_frame.dart';
 class DemoStoreRepository implements StoreRepository {
   const DemoStoreRepository();
 
-  static const List<AvatarFrame> _frames = [
+  /// Frame catalog, also used to resolve equipped frames by id in rooms.
+  static const List<AvatarFrame> frames = [
     AvatarFrame(
       id: 'frame_lion',
       nameAr: 'الأسد',
@@ -81,12 +82,20 @@ class DemoStoreRepository implements StoreRepository {
     ),
   ];
 
+  static AvatarFrame? byId(String? id) {
+    if (id == null) return null;
+    for (final frame in frames) {
+      if (frame.id == id) return frame;
+    }
+    return null;
+  }
+
   @override
   bool get isDemo => true;
 
   @override
   Future<List<AvatarFrame>> fetchFrames() async {
     await Future<void>.delayed(const Duration(milliseconds: 200));
-    return _frames;
+    return frames;
   }
 }

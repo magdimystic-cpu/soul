@@ -17,6 +17,7 @@ import '../../features/profile/presentation/profile_screen.dart';
 import '../../features/rewards/presentation/daily_rewards_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/store/presentation/store_screen.dart';
+import '../../features/voice_rooms/presentation/room_live_screen.dart';
 import '../../features/voice_rooms/presentation/room_preview_screen.dart';
 import '../../features/voice_rooms/presentation/voice_rooms_screen.dart';
 import '../../features/wallet/presentation/wallet_screen.dart';
@@ -71,6 +72,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         parentNavigatorKey: rootNavigatorKey,
         builder: (context, state) =>
             RoomPreviewScreen(roomId: state.pathParameters['roomId'] ?? ''),
+      ),
+      GoRoute(
+        path: Routes.roomLivePattern,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => RoomLiveScreen(roomId: state.pathParameters['roomId'] ?? ''),
       ),
       GoRoute(
         path: Routes.notifications,

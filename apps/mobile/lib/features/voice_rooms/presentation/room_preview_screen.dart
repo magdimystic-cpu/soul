@@ -1,14 +1,16 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/localization/l10n.dart';
+import '../../../core/routing/routes.dart';
 import '../../../core/theme/soul_theme.dart';
 import '../../../core/theme/soul_tokens.dart';
 import '../../../core/widgets/soul_brand.dart';
 import '../../../core/widgets/soul_button.dart';
 import '../../../core/widgets/soul_feedback.dart';
 import '../../../core/widgets/soul_states.dart';
-import '../../gifts/presentation/gift_sheet.dart';
+import '../../store/data/demo_store_repository.dart';
 import '../domain/voice_room.dart';
 import 'rooms_providers.dart';
 import 'widgets/mic_seat_grid.dart';
@@ -100,6 +102,7 @@ class _RoomPreviewBody extends StatelessWidget {
                 const SizedBox(height: SoulSpacing.lg),
                 MicSeatGrid(
                   room: room,
+                  frameOf: DemoStoreRepository.byId,
                   onSeatTap: (_) => showSoulNotice(context, l10n.roomsJoinPhaseNotice),
                 ),
               ],
@@ -114,7 +117,7 @@ class _RoomPreviewBody extends StatelessWidget {
                   child: SoulButton(
                     label: l10n.roomsJoin,
                     icon: Icons.mic_none_rounded,
-                    onPressed: () => showSoulNotice(context, l10n.roomsJoinPhaseNotice),
+                    onPressed: () => context.push(Routes.roomLive(room.id)),
                   ),
                 ),
                 const SizedBox(width: SoulSpacing.md),
@@ -124,7 +127,7 @@ class _RoomPreviewBody extends StatelessWidget {
                     label: l10n.roomsSendGift,
                     icon: Icons.card_giftcard_rounded,
                     variant: SoulButtonVariant.secondary,
-                    onPressed: () => showGiftSheet(context),
+                    onPressed: () => context.push(Routes.roomLive(room.id)),
                   ),
                 ),
               ],

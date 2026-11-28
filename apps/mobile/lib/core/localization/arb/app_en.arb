@@ -229,5 +229,30 @@
   "profileStore": "Store",
   "profileDaily": "Daily gifts",
   "profileAgency": "Agency",
-  "profileGames": "Games"
+  "profileGames": "Games",
+  "roomIdLabel": "ID: {id}",
+  "@roomIdLabel": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "roomSaySomething": "Say something…",
+  "roomFollow": "Follow",
+  "roomEntered": "joined the room",
+  "roomGiftLine": "sent {gift} to {receiver}",
+  "@roomGiftLine": {
+    "placeholders": {
+      "gift": {
+        "type": "String"
+      },
+      "receiver": {
+        "type": "String"
+      }
+    }
+  },
+  "roomWelcome": "Welcome 💜 Please be kind and respectful to everyone.",
+  "roomLeave": "Leave room",
+  "roomYou": "You"
 }

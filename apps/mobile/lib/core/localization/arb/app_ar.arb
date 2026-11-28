@@ -229,5 +229,30 @@
   "profileStore": "المتجر",
   "profileDaily": "هدايا اليوم",
   "profileAgency": "الوكالة",
-  "profileGames": "الألعاب"
+  "profileGames": "الألعاب",
+  "roomIdLabel": "ID: {id}",
+  "@roomIdLabel": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "roomSaySomething": "قل شيئاً…",
+  "roomFollow": "متابعة",
+  "roomEntered": "دخل الغرفة",
+  "roomGiftLine": "أرسل {gift} إلى {receiver}",
+  "@roomGiftLine": {
+    "placeholders": {
+      "gift": {
+        "type": "String"
+      },
+      "receiver": {
+        "type": "String"
+      }
+    }
+  },
+  "roomWelcome": "أهلاً بكم في الغرفة 💜 الرجاء الالتزام بآداب الحديث واحترام الجميع.",
+  "roomLeave": "مغادرة الغرفة",
+  "roomYou": "أنت"
 }

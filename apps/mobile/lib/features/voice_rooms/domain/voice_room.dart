@@ -15,6 +15,12 @@ abstract class RoomSpeaker with _$RoomSpeaker {
     String? avatarUrl,
     @Default(false) bool isHost,
     @Default(false) bool isSpeaking,
+
+    /// VIP level (0 = none). Shown as a badge next to the name.
+    @Default(0) int vipLevel,
+
+    /// Equipped avatar frame id from the store (null = no frame).
+    String? frameId,
   }) = _RoomSpeaker;
 
   factory RoomSpeaker.fromJson(Map<String, dynamic> json) => _$RoomSpeakerFromJson(json);
@@ -38,6 +44,9 @@ abstract class VoiceRoom with _$VoiceRoom {
     /// People currently holding a mic seat, in seat order.
     @Default(<RoomSpeaker>[]) List<RoomSpeaker> speakers,
     @Default(true) bool isLive,
+
+    /// Public numeric room id shown to users (e.g. "ID: 100245").
+    @Default('') String displayId,
     DateTime? startedAt,
   }) = _VoiceRoom;
 

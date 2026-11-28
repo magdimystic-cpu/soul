@@ -24,16 +24,20 @@ String giftTierLabel(AppLocalizations l10n, GiftTier tier) => switch (tier) {
       GiftTier.legendary => l10n.giftsTierLegendary,
     };
 
-Future<void> showGiftSheet(BuildContext context) {
+/// Opens the gift catalog. With [onSend] (inside a live room) tapping a gift sends it;
+/// without it, a "payments later" notice is shown.
+Future<void> showGiftSheet(BuildContext context, {ValueChanged<Gift>? onSend}) {
   return showSoulBottomSheet<void>(
     context,
     title: context.l10n.giftsTitle,
-    builder: (sheetContext) => const _GiftCatalog(),
+    builder: (sheetContext) => _GiftCatalog(onSend: onSend),
   );
 }
 
 class _GiftCatalog extends ConsumerWidget {
-  const _GiftCatalog();
+  const _GiftCatalog({this.onSend});
+
+  final ValueChanged<Gift>? onSend;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -71,7 +75,7 @@ class _GiftCatalog extends ConsumerWidget {
                     child: TabBarView(
                       children: [
                         for (final tier in GiftTier.values)
-                          _GiftGrid(gifts: gifts.where((g) => g.tier == tier).toList()),
+                          _GiftGrid(gifts: gifts.where((g) => g.tier == tier).toList(), onSend: onSend),
                       ],
                     ),
                   ),
@@ -86,9 +90,10 @@ class _GiftCatalog extends ConsumerWidget {
 }
 
 class _GiftGrid extends StatelessWidget {
-  const _GiftGrid({required this.gifts});
+  const _GiftGrid({required this.gifts, this.onSend});
 
   final List<Gift> gifts;
+  final ValueChanged<Gift>? onSend;
 
   @override
   Widget build(BuildContext context) {
@@ -111,9 +116,13 @@ class _GiftGrid extends StatelessWidget {
         return InkWell(
           borderRadius: BorderRadius.circular(SoulRadius.lg),
           onTap: () {
-            // Notice first: the app-level messenger keeps it visible after the sheet closes.
-            showSoulNotice(context, l10n.walletPaymentsLater);
+            final send = onSend;
+            if (send == null) {
+              // Notice first: the app-level messenger keeps it visible after the sheet closes.
+              showSoulNotice(context, l10n.walletPaymentsLater);
+            }
             Navigator.of(context).pop();
+            send?.call(gift);
           },
           child: Ink(
             decoration: BoxDecoration(
