@@ -14,7 +14,9 @@ export const envSchema = z
   .object({
     NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
     API_HOST: z.string().default('0.0.0.0'),
+    // Hosting platforms (Railway, Render, Heroku…) inject PORT; API_PORT wins when both are set.
     API_PORT: z.coerce.number().int().min(1).max(65535).default(3000),
+    PORT: z.coerce.number().int().min(1).max(65535).optional(),
     API_PUBLIC_URL: z.string().url().default('http://localhost:3000'),
     LOG_LEVEL: z
       .enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent'])
@@ -78,7 +80,9 @@ export type Env = z.infer<typeof envSchema>;
 
 /** Used by ConfigModule.validate — throws a readable aggregated error. */
 export function validateEnv(raw: Record<string, unknown>): Env {
-  const result = envSchema.safeParse(raw);
+  const input =
+    raw.API_PORT === undefined && raw.PORT !== undefined ? { ...raw, API_PORT: raw.PORT } : raw;
+  const result = envSchema.safeParse(input);
   if (!result.success) {
     const issues = result.error.issues
       .map((issue) => `  • ${issue.path.join('.') || '(root)'}: ${issue.message}`)

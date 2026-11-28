@@ -93,7 +93,26 @@
       }
     }
   },
-  "roomsSpeakers": "المتحدثون",
+  "roomsSpeakers": "المايكات",
+  "roomsSeatsCount": "{taken}/{total} مايك",
+  "@roomsSeatsCount": {
+    "placeholders": {
+      "taken": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "roomsEmptySeat": "مايك فاضي رقم {number}",
+  "@roomsEmptySeat": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
   "roomsHost": "المضيف",
   "roomsLive": "مباشر",
   "roomsJoin": "انضمام للغرفة",

@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/localization/l10n.dart';
 import '../../../core/theme/soul_theme.dart';
 import '../../../core/theme/soul_tokens.dart';
-import '../../../core/widgets/soul_avatar.dart';
 import '../../../core/widgets/soul_brand.dart';
 import '../../../core/widgets/soul_button.dart';
 import '../../../core/widgets/soul_feedback.dart';
@@ -12,6 +11,7 @@ import '../../../core/widgets/soul_states.dart';
 import '../../gifts/presentation/gift_sheet.dart';
 import '../domain/voice_room.dart';
 import 'rooms_providers.dart';
+import 'widgets/mic_seat_grid.dart';
 import 'widgets/room_card.dart';
 
 /// Room preview before joining: host, speakers, listeners and actions.
@@ -86,36 +86,21 @@ class _RoomPreviewBody extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: SoulSpacing.xxl),
-                Text(l10n.roomsSpeakers, style: text.titleLarge),
-                const SizedBox(height: SoulSpacing.lg),
-                Wrap(
-                  spacing: SoulSpacing.xl,
-                  runSpacing: SoulSpacing.xl,
+                Row(
                   children: [
-                    for (final speaker in room.speakers)
-                      SizedBox(
-                        width: 84,
-                        child: Column(
-                          children: [
-                            SoulAvatar(
-                              name: speaker.displayName,
-                              imageUrl: speaker.avatarUrl,
-                              size: 68,
-                              speaking: speaker.isSpeaking,
-                            ),
-                            const SizedBox(height: SoulSpacing.sm),
-                            Text(
-                              speaker.displayName,
-                              style: text.labelLarge,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            if (speaker.isHost)
-                              Text(l10n.roomsHost, style: text.labelMedium?.copyWith(color: colors.gold)),
-                          ],
-                        ),
-                      ),
+                    Expanded(child: Text(l10n.roomsSpeakers, style: text.titleLarge)),
+                    Icon(Icons.mic_rounded, size: 18, color: colors.gold),
+                    const SizedBox(width: SoulSpacing.xs),
+                    Text(
+                      l10n.roomsSeatsCount(room.speakers.length, room.seatCount),
+                      style: text.labelLarge,
+                    ),
                   ],
+                ),
+                const SizedBox(height: SoulSpacing.lg),
+                MicSeatGrid(
+                  room: room,
+                  onSeatTap: (_) => showSoulNotice(context, l10n.roomsJoinPhaseNotice),
                 ),
               ],
             ),

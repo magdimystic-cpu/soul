@@ -51,6 +51,11 @@ describe('validateEnv', () => {
     ).toThrow(/Wildcard CORS[\s\S]*|Placeholder secret/);
   });
 
+  it('uses the platform PORT when API_PORT is not set', () => {
+    expect(validateEnv({ ...base, PORT: '8080' }).API_PORT).toBe(8080);
+    expect(validateEnv({ ...base, PORT: '8080', API_PORT: '3000' }).API_PORT).toBe(3000);
+  });
+
   it('rejects an out-of-range port', () => {
     expect(() => validateEnv({ ...base, API_PORT: '70000' })).toThrow(/API_PORT/);
   });

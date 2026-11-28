@@ -21,6 +21,9 @@ export function directionFor(locale: SupportedLocale): 'rtl' | 'ltr' {
   return RTL_LOCALES.includes(locale) ? 'rtl' : 'ltr';
 }
 
+/** Mic seats on a voice-room stage (product decision: 16 by default, up to 20). */
+export const ROOM_MIC_SEATS = { default: 16, min: 16, max: 20 } as const;
+
 /** REST contract between the mobile app, the admin dashboard and the API. */
 export const API_CONTRACT = {
   globalPrefix: 'api',

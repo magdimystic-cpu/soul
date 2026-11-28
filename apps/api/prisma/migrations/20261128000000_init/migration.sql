@@ -158,7 +158,7 @@ CREATE TABLE "rooms" (
     "visibility" "RoomVisibility" NOT NULL DEFAULT 'PUBLIC',
     "status" "RoomStatus" NOT NULL DEFAULT 'SCHEDULED',
     "minimum_age_group_id" UUID,
-    "max_speakers" SMALLINT NOT NULL DEFAULT 10,
+    "mic_seats" SMALLINT NOT NULL DEFAULT 16,
     "scheduled_for" TIMESTAMP(3),
     "started_at" TIMESTAMP(3),
     "ended_at" TIMESTAMP(3),
@@ -654,8 +654,8 @@ ALTER TABLE "gift_transactions" ADD CONSTRAINT "gift_transactions_total_non_nega
 -- Age group bounds are sane.
 ALTER TABLE "age_groups" ADD CONSTRAINT "age_groups_bounds_check" CHECK ("min_age" >= 13 AND ("max_age" IS NULL OR "max_age" >= "min_age"));
 
--- Rooms: speaker cap is sensible; an ended room has an end time.
-ALTER TABLE "rooms" ADD CONSTRAINT "rooms_max_speakers_check" CHECK ("max_speakers" BETWEEN 1 AND 50);
+-- Rooms: 16–20 mic seats on stage; an ended room has an end time.
+ALTER TABLE "rooms" ADD CONSTRAINT "rooms_mic_seats_check" CHECK ("mic_seats" BETWEEN 16 AND 20);
 ALTER TABLE "rooms" ADD CONSTRAINT "rooms_ended_at_check" CHECK ("status" <> 'ENDED' OR "ended_at" IS NOT NULL);
 
 -- One active session per user per room (history rows have left_at set).

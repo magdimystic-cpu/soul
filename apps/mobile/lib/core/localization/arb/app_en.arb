@@ -93,7 +93,26 @@
       }
     }
   },
-  "roomsSpeakers": "Speakers",
+  "roomsSpeakers": "Mic seats",
+  "roomsSeatsCount": "{taken}/{total} mics",
+  "@roomsSeatsCount": {
+    "placeholders": {
+      "taken": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "roomsEmptySeat": "Empty mic {number}",
+  "@roomsEmptySeat": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
   "roomsHost": "Host",
   "roomsLive": "Live",
   "roomsJoin": "Join room",

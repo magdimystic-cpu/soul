@@ -60,5 +60,10 @@ png "$BRAND/soul-mark.svg" 360 "$LAUNCH/LaunchImage@3x.png"
 # ---- Admin ----
 mkdir -p "$ADMIN/public/brand"
 cp "$BRAND/soul-icon.svg" "$BRAND/soul-mark.svg" "$ADMIN/public/brand/"
+# Installable admin app (PWA) icons
+png "$BRAND/soul-icon.svg" 192 "$ADMIN/public/brand/icon-192.png"
+png "$BRAND/soul-icon.svg" 512 "$ADMIN/public/brand/icon-512.png"
+png "$BRAND/soul-icon-fullbleed.svg" 512 "$ADMIN/public/brand/icon-maskable-512.png"
+png "$BRAND/soul-icon-fullbleed.svg" 180 "$ADMIN/public/brand/apple-touch-icon.png" "$BG"
 
 echo "✓ Brand assets regenerated"

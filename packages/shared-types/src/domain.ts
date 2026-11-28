@@ -48,6 +48,8 @@ export interface RoomSummary {
   status: RoomStatus;
   visibility: RoomVisibility;
   hostId: string;
+  /** Mic seats on stage (16–20). */
+  micSeats: number;
   listenerCount: number;
   speakerCount: number;
   startedAt: string | null;

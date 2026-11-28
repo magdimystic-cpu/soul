@@ -2,7 +2,7 @@
 #   docker build -f infrastructure/docker/admin.Dockerfile -t soul-admin .
 
 FROM node:22-alpine AS base
-ENV PNPM_HOME=/pnpm PATH=/pnpm:$PATH NEXT_TELEMETRY_DISABLED=1
+ENV NEXT_TELEMETRY_DISABLED=1
 RUN corepack enable
 WORKDIR /repo
 
@@ -11,7 +11,7 @@ COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
 COPY apps/admin/package.json apps/admin/
 COPY packages/shared-types/package.json packages/shared-types/
 COPY packages/shared-config/package.json packages/shared-config/
-RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile --filter @soul/admin...
+RUN pnpm install --frozen-lockfile --filter @soul/admin...
 COPY packages ./packages
 COPY apps/admin ./apps/admin
 RUN pnpm --filter @soul/shared-config --filter @soul/shared-types run build \
@@ -26,5 +26,5 @@ COPY --from=build --chown=soul:soul /repo/apps/admin/.next/static ./apps/admin/.
 COPY --from=build --chown=soul:soul /repo/apps/admin/public ./apps/admin/public
 USER soul
 EXPOSE 3001
-# Secrets (ADMIN_SESSION_SECRET, ADMIN_BOOTSTRAP_PASSWORD_HASH, …) are injected at runtime.
+# Secrets (ADMIN_SESSION_SECRET, ADMIN_BOOTSTRAP_*, ADMIN_API_URL) are injected at runtime.
 CMD ["node", "apps/admin/server.js"]

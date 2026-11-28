@@ -11,7 +11,7 @@ export function adminEnv() {
     bootstrapEmail: (process.env.ADMIN_BOOTSTRAP_EMAIL ?? '').trim().toLowerCase(),
     bootstrapPasswordHash: process.env.ADMIN_BOOTSTRAP_PASSWORD_HASH ?? '',
     bootstrapRole: (isRole(role) && isStaffRole(role) ? role : 'SUPPORT') as Role,
-    apiUrl: process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3000',
+    apiUrl: process.env.ADMIN_API_URL ?? 'http://localhost:3000',
     secureCookies: process.env.NODE_ENV === 'production',
   };
 }

@@ -12,6 +12,11 @@ abstract final class AppConstants {
   static const int minUsernameLength = 3;
   static const int maxUsernameLength = 32;
 
+  /// Voice-room stage: 16 mic seats by default, up to 20.
+  static const int roomMicSeatsDefault = 16;
+  static const int roomMicSeatsMin = 16;
+  static const int roomMicSeatsMax = 20;
+
   static const Duration splashDuration = Duration(milliseconds: 1600);
 }
 

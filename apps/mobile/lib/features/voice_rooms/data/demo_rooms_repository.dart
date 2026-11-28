@@ -7,18 +7,31 @@ class DemoRoomsRepository implements RoomsRepository {
 
   final Duration latency;
 
-  static const List<VoiceRoom> _rooms = [
+  static const List<String> _names = [
+    'نور', 'سامي', 'ليلى', 'ياسر', 'ريم', 'Omar', 'Huda', 'خالد', 'سارة', 'Adam',
+    'منى', 'فهد', 'Lina', 'علي', 'جود', 'Yousef', 'رهف', 'Karim', 'هيا', 'Zaid',
+  ];
+
+  /// Fills the first [count] seats; seat 1 is the host. Every 3rd speaker is talking.
+  static List<RoomSpeaker> _stage(String roomId, int count, {int offset = 0}) => [
+        for (var i = 0; i < count; i++)
+          RoomSpeaker(
+            id: '$roomId-seat-${i + 1}',
+            displayName: _names[(i + offset) % _names.length],
+            isHost: i == 0,
+            isSpeaking: i % 3 == 0,
+          ),
+      ];
+
+  static final List<VoiceRoom> _rooms = [
     VoiceRoom(
       id: 'demo-room-1',
       title: 'سهرة شعر وقصص',
       topic: 'نتبادل القصائد والحكايات القصيرة',
       category: RoomCategory.chat,
       listenerCount: 214,
-      speakers: [
-        RoomSpeaker(id: 'demo-u1', displayName: 'نور', isHost: true, isSpeaking: true),
-        RoomSpeaker(id: 'demo-u2', displayName: 'سامي'),
-        RoomSpeaker(id: 'demo-u3', displayName: 'ليلى', isSpeaking: true),
-      ],
+      micSeats: 20,
+      speakers: _stage('demo-room-1', 14),
     ),
     VoiceRoom(
       id: 'demo-room-2',
@@ -27,10 +40,7 @@ class DemoRoomsRepository implements RoomsRepository {
       category: RoomCategory.learning,
       language: 'en',
       listenerCount: 96,
-      speakers: [
-        RoomSpeaker(id: 'demo-u4', displayName: 'Omar', isHost: true),
-        RoomSpeaker(id: 'demo-u5', displayName: 'Huda', isSpeaking: true),
-      ],
+      speakers: _stage('demo-room-2', 9, offset: 5),
     ),
     VoiceRoom(
       id: 'demo-room-3',
@@ -38,9 +48,7 @@ class DemoRoomsRepository implements RoomsRepository {
       topic: 'موسيقى حية وطلبات المستمعين',
       category: RoomCategory.music,
       listenerCount: 158,
-      speakers: [
-        RoomSpeaker(id: 'demo-u6', displayName: 'ياسر', isHost: true, isSpeaking: true),
-      ],
+      speakers: _stage('demo-room-3', 6, offset: 3),
     ),
     VoiceRoom(
       id: 'demo-room-4',
@@ -48,10 +56,8 @@ class DemoRoomsRepository implements RoomsRepository {
       topic: 'محادثة للمبتدئين',
       category: RoomCategory.learning,
       listenerCount: 73,
-      speakers: [
-        RoomSpeaker(id: 'demo-u7', displayName: 'ريم', isHost: true),
-        RoomSpeaker(id: 'demo-u8', displayName: 'Adam'),
-      ],
+      micSeats: 20,
+      speakers: _stage('demo-room-4', 18, offset: 4),
     ),
     VoiceRoom(
       id: 'demo-room-5',
@@ -60,9 +66,7 @@ class DemoRoomsRepository implements RoomsRepository {
       category: RoomCategory.gaming,
       language: 'en',
       listenerCount: 41,
-      speakers: [
-        RoomSpeaker(id: 'demo-u9', displayName: 'Khaled', isHost: true, isSpeaking: true),
-      ],
+      speakers: _stage('demo-room-5', 4, offset: 15),
     ),
   ];
 

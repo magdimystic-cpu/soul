@@ -8,7 +8,8 @@ export const metadata: Metadata = {
   title: { default: 'SOUL Admin', template: '%s · SOUL Admin' },
   description: 'SOUL — Your Voice. Your World. Administration console.',
   robots: { index: false, follow: false },
-  icons: { icon: '/brand/soul-icon.svg' },
+  icons: { icon: '/brand/soul-icon.svg', apple: '/brand/apple-touch-icon.png' },
+  appleWebApp: { capable: true, title: 'SOUL Admin', statusBarStyle: 'black-translucent' },
 };
 
 export const viewport: Viewport = { themeColor: '#100D20', colorScheme: 'dark' };

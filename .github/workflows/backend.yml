@@ -16,7 +16,7 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     services:
       postgres:
         image: postgres:16-alpine
@@ -63,6 +63,26 @@ jobs:
       - run: pnpm test:e2e
       - run: pnpm build
       - run: pnpm docker:config
+      - name: Build production images
+        run: |
+          docker build -f infrastructure/docker/api.Dockerfile -t soul-api .
+          docker build -f infrastructure/docker/admin.Dockerfile -t soul-admin .
+      - name: Smoke-test images (fresh database → migrations → health)
+        run: |
+          PGPASSWORD=soul-ci-password psql -h localhost -U soul -d soul -c 'CREATE DATABASE soul_images;'
+          docker run -d --name api --network host \
+            -e DATABASE_URL=postgresql://soul:soul-ci-password@localhost:5432/soul_images \
+            -e REDIS_URL=redis://localhost:6379/1 -e PORT=3100 -e CORS_ORIGINS=https://admin.example \
+            soul-api
+          docker run -d --name admin --network host -e PORT=3101 \
+            -e ADMIN_SESSION_SECRET=ci-only-secret-0123456789-abcdefghijklmnop \
+            -e ADMIN_API_URL=http://localhost:3100 soul-admin
+          for i in $(seq 1 30); do curl -fs localhost:3100/api/v1/health && break; sleep 2; done
+          echo; docker logs api 2>&1 | grep -iE "migration|applied" | head -5
+          curl -fs localhost:3100/api/v1/health | grep '"status":"ok"'
+          curl -fs -o /dev/null -w "admin /login %{http_code}\n" localhost:3101/login
+          curl -fs localhost:3101/manifest.webmanifest | grep -q '"SOUL Admin"' && echo "manifest ok"
+          curl -s -o /dev/null -w "admin / (no session) %{http_code}\n" localhost:3101/
       - name: Publish migration SQL
         if: always()
         run: |

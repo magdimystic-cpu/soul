@@ -1,5 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../../../core/constants/app_constants.dart';
+
 part 'voice_room.freezed.dart';
 part 'voice_room.g.dart';
 
@@ -29,6 +31,11 @@ abstract class VoiceRoom with _$VoiceRoom {
     required RoomCategory category,
     @Default('ar') String language,
     required int listenerCount,
+
+    /// Mic seats on stage: 16 by default, up to 20 (mirrors `ROOM_MIC_SEATS`).
+    @Default(AppConstants.roomMicSeatsDefault) int micSeats,
+
+    /// People currently holding a mic seat, in seat order.
     @Default(<RoomSpeaker>[]) List<RoomSpeaker> speakers,
     @Default(true) bool isLive,
     DateTime? startedAt,
@@ -37,6 +44,12 @@ abstract class VoiceRoom with _$VoiceRoom {
   const VoiceRoom._();
 
   factory VoiceRoom.fromJson(Map<String, dynamic> json) => _$VoiceRoomFromJson(json);
+
+  /// Seat count clamped to the supported 16–20 range.
+  int get seatCount =>
+      micSeats.clamp(AppConstants.roomMicSeatsMin, AppConstants.roomMicSeatsMax);
+
+  int get freeSeats => (seatCount - speakers.length).clamp(0, seatCount);
 
   RoomSpeaker? get host {
     for (final speaker in speakers) {

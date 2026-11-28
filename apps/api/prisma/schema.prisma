@@ -319,7 +319,8 @@ model Room {
   visibility        RoomVisibility @default(PUBLIC)
   status            RoomStatus     @default(SCHEDULED)
   minimumAgeGroupId String?        @map("minimum_age_group_id") @db.Uuid
-  maxSpeakers       Int            @default(10) @map("max_speakers") @db.SmallInt
+  /// Number of mic seats on stage (16–20, see ROOM_MIC_SEATS in packages/shared-config).
+  micSeats          Int            @default(16) @map("mic_seats") @db.SmallInt
   scheduledFor      DateTime?      @map("scheduled_for")
   startedAt         DateTime?      @map("started_at")
   endedAt           DateTime?      @map("ended_at")
