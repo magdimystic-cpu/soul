@@ -166,5 +166,68 @@
   "errorNetwork": "تعذّر الاتصال. تحقّق من الإنترنت وحاول مرة أخرى.",
   "errorServer": "الخادم غير متاح حالياً. حاول لاحقاً.",
   "errorUnauthorized": "انتهت الجلسة. سجّل الدخول مرة أخرى.",
-  "errorNotAvailable": "هذه الخدمة غير متاحة بعد."
+  "errorNotAvailable": "هذه الخدمة غير متاحة بعد.",
+  "giftsTierCommon": "عادية",
+  "giftsTierPremium": "مميزة",
+  "giftsTierLuxury": "فاخرة",
+  "giftsTierLegendary": "أسطورية",
+  "giftsApproxUsd": "≈ {usd} دولار",
+  "@giftsApproxUsd": {
+    "placeholders": {
+      "usd": {
+        "type": "String"
+      }
+    }
+  },
+  "walletTitle": "المحفظة",
+  "walletBalance": "رصيدك",
+  "walletCoins": "كوينز",
+  "walletRecharge": "شحن",
+  "walletPackages": "باقات الشحن",
+  "walletPaymentsLater": "الدفع الحقيقي يُفعَّل في مرحلة المحفظة والمدفوعات.",
+  "storeTitle": "متجر الإطارات",
+  "storeSubtitle": "إطارات مميزة لصورتك تظهر في الغرف والرسائل",
+  "storeBuy": "شراء",
+  "storeDays": "{days} يوم",
+  "@storeDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "rarityRare": "نادر",
+  "rarityEpic": "ملحمي",
+  "rarityLegendary": "أسطوري",
+  "dailyTitle": "الهدايا اليومية",
+  "dailySubtitle": "سجّل دخولك كل يوم واجمع هداياك، واليوم السابع أكبر هدية",
+  "dailyDay": "اليوم {day}",
+  "@dailyDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyClaim": "استلم هدية اليوم",
+  "dailyClaimed": "تم الاستلام ✓",
+  "agencyTitle": "التسجيل في وكالة",
+  "agencyIntro": "انضم إلى وكالة كمضيف واحصل على مكافآت حسب نشاطك والهدايا اللي تستلمها في غرفك.",
+  "agencyCode": "رقم الوكالة (ID)",
+  "agencyReason": "نبذة عنك",
+  "agencySubmit": "إرسال الطلب",
+  "agencyPhaseNotice": "نظام الوكالات يُفعَّل في مرحلة لاحقة، طلبك لم يُرسل بعد.",
+  "gamesTitle": "الألعاب",
+  "gamesSubtitle": "ألعاب جماعية داخل الغرف",
+  "gameFruit": "الفواكه",
+  "gameBurger": "البرجر",
+  "gameLuckyWheel": "العجلة",
+  "gameRace": "السباق",
+  "gameDice": "النرد",
+  "gameQuiz": "مسابقة",
+  "profileWallet": "المحفظة",
+  "profileStore": "المتجر",
+  "profileDaily": "هدايا اليوم",
+  "profileAgency": "الوكالة",
+  "profileGames": "الألعاب"
 }

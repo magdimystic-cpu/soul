@@ -166,5 +166,68 @@
   "errorNetwork": "Can't connect. Check your internet and try again.",
   "errorServer": "The server is unavailable right now. Try again later.",
   "errorUnauthorized": "Your session expired. Please sign in again.",
-  "errorNotAvailable": "This service is not available yet."
+  "errorNotAvailable": "This service is not available yet.",
+  "giftsTierCommon": "Classic",
+  "giftsTierPremium": "Premium",
+  "giftsTierLuxury": "Luxury",
+  "giftsTierLegendary": "Legendary",
+  "giftsApproxUsd": "≈ {usd} USD",
+  "@giftsApproxUsd": {
+    "placeholders": {
+      "usd": {
+        "type": "String"
+      }
+    }
+  },
+  "walletTitle": "Wallet",
+  "walletBalance": "Your balance",
+  "walletCoins": "coins",
+  "walletRecharge": "Top up",
+  "walletPackages": "Top-up packages",
+  "walletPaymentsLater": "Real payments are enabled in the wallet & payments phase.",
+  "storeTitle": "Frame store",
+  "storeSubtitle": "Exclusive frames for your photo in rooms and chats",
+  "storeBuy": "Buy",
+  "storeDays": "{days} days",
+  "@storeDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "rarityRare": "Rare",
+  "rarityEpic": "Epic",
+  "rarityLegendary": "Legendary",
+  "dailyTitle": "Daily rewards",
+  "dailySubtitle": "Check in every day — day 7 is the biggest reward",
+  "dailyDay": "Day {day}",
+  "@dailyDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyClaim": "Claim today’s reward",
+  "dailyClaimed": "Claimed ✓",
+  "agencyTitle": "Join an agency",
+  "agencyIntro": "Join an agency as a host and earn rewards based on your activity and the gifts you receive.",
+  "agencyCode": "Agency ID",
+  "agencyReason": "About you",
+  "agencySubmit": "Send request",
+  "agencyPhaseNotice": "Agencies are enabled in a later phase — your request was not sent yet.",
+  "gamesTitle": "Games",
+  "gamesSubtitle": "Party games inside rooms",
+  "gameFruit": "Fruits",
+  "gameBurger": "Burger",
+  "gameLuckyWheel": "Wheel",
+  "gameRace": "Race",
+  "gameDice": "Dice",
+  "gameQuiz": "Quiz",
+  "profileWallet": "Wallet",
+  "profileStore": "Store",
+  "profileDaily": "Daily gifts",
+  "profileAgency": "Agency",
+  "profileGames": "Games"
 }

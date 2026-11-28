@@ -17,6 +17,9 @@ abstract final class AppConstants {
   static const int roomMicSeatsMin = 16;
   static const int roomMicSeatsMax = 20;
 
+  /// Store price reference for coins (placeholder until the payments phase).
+  static const int coinsPerUsd = 100;
+
   static const Duration splashDuration = Duration(milliseconds: 1600);
 }
 

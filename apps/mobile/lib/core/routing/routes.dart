@@ -18,4 +18,9 @@ abstract final class Routes {
   static String roomPreview(String roomId) => '/room/${Uri.encodeComponent(roomId)}';
   static const notifications = '/notifications';
   static const settings = '/settings';
+  static const wallet = '/wallet';
+  static const store = '/store';
+  static const dailyRewards = '/daily-rewards';
+  static const agency = '/agency';
+  static const games = '/games';
 }

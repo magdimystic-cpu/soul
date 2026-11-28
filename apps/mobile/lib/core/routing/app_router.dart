@@ -2,9 +2,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/agency/presentation/agency_screen.dart';
 import '../../features/authentication/presentation/login_screen.dart';
 import '../../features/authentication/presentation/register_screen.dart';
 import '../../features/feed/presentation/discover_screen.dart';
+import '../../features/games/presentation/games_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/messages/presentation/messages_screen.dart';
 import '../../features/notifications/presentation/notifications_screen.dart';
@@ -12,9 +14,12 @@ import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../../features/onboarding/presentation/splash_screen.dart';
 import '../../features/onboarding/presentation/welcome_screen.dart';
 import '../../features/profile/presentation/profile_screen.dart';
+import '../../features/rewards/presentation/daily_rewards_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
+import '../../features/store/presentation/store_screen.dart';
 import '../../features/voice_rooms/presentation/room_preview_screen.dart';
 import '../../features/voice_rooms/presentation/voice_rooms_screen.dart';
+import '../../features/wallet/presentation/wallet_screen.dart';
 import 'app_shell.dart';
 import 'routes.dart';
 
@@ -76,6 +81,31 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: Routes.settings,
         parentNavigatorKey: rootNavigatorKey,
         builder: (context, state) => const SettingsScreen(),
+      ),
+      GoRoute(
+        path: Routes.wallet,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => const WalletScreen(),
+      ),
+      GoRoute(
+        path: Routes.store,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => const StoreScreen(),
+      ),
+      GoRoute(
+        path: Routes.dailyRewards,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => const DailyRewardsScreen(),
+      ),
+      GoRoute(
+        path: Routes.agency,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => const AgencyScreen(),
+      ),
+      GoRoute(
+        path: Routes.games,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => const GamesScreen(),
       ),
     ],
   );

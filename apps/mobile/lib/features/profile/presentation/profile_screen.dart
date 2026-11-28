@@ -6,12 +6,15 @@ import '../../../core/localization/l10n.dart';
 import '../../../core/routing/routes.dart';
 import '../../../core/theme/soul_theme.dart';
 import '../../../core/theme/soul_tokens.dart';
-import '../../../core/widgets/soul_avatar.dart';
 import '../../../core/widgets/soul_brand.dart';
 import '../../../core/widgets/soul_button.dart';
 import '../../../core/widgets/soul_card.dart';
 import '../../../core/widgets/soul_feedback.dart';
 import '../../../core/widgets/soul_states.dart';
+import '../../store/domain/avatar_frame.dart';
+import '../../store/presentation/framed_avatar.dart';
+import '../../store/presentation/store_screen.dart';
+import '../../wallet/presentation/wallet_screen.dart';
 import '../data/demo_profile_repository.dart';
 import '../domain/user_profile.dart';
 
@@ -42,16 +45,26 @@ class ProfileScreen extends ConsumerWidget {
       body: AsyncValueView<UserProfile>(
         value: ref.watch(myProfileProvider),
         onRetry: () => ref.invalidate(myProfileProvider),
-        data: (profile) => _ProfileBody(profile: profile),
+        data: (profile) => _ProfileBody(
+          profile: profile,
+          // Preview: show the first legendary frame as "equipped".
+          frame: ref.watch(framesProvider).whenData((frames) {
+            for (final f in frames) {
+              if (f.rarity == FrameRarity.legendary) return f;
+            }
+            return null;
+          }).value,
+        ),
       ),
     );
   }
 }
 
 class _ProfileBody extends StatelessWidget {
-  const _ProfileBody({required this.profile});
+  const _ProfileBody({required this.profile, this.frame});
 
   final UserProfile profile;
+  final AvatarFrame? frame;
 
   @override
   Widget build(BuildContext context) {
@@ -62,7 +75,14 @@ class _ProfileBody extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(SoulSpacing.xl),
       children: [
-        Center(child: SoulAvatar(name: profile.displayName, imageUrl: profile.avatarUrl, size: 104, speaking: true)),
+        Center(
+          child: FramedAvatar(
+            name: profile.displayName,
+            imageUrl: profile.avatarUrl,
+            frame: frame,
+            size: 104,
+          ),
+        ),
         const SizedBox(height: SoulSpacing.lg),
         Text(profile.displayName, style: text.headlineMedium, textAlign: TextAlign.center),
         Text(
@@ -76,6 +96,19 @@ class _ProfileBody extends StatelessWidget {
           Text(profile.bio!, style: text.bodyLarge, textAlign: TextAlign.center),
         ],
         const SizedBox(height: SoulSpacing.xl),
+        const WalletCard(),
+        const SizedBox(height: SoulSpacing.md),
+        _ProfileMenu(
+          items: [
+            _MenuItem(Icons.account_balance_wallet_rounded, l10n.profileWallet, Routes.wallet),
+            _MenuItem(Icons.storefront_rounded, l10n.profileStore, Routes.store),
+            _MenuItem(Icons.card_giftcard_rounded, l10n.profileDaily, Routes.dailyRewards),
+            _MenuItem(Icons.apartment_rounded, l10n.profileAgency, Routes.agency),
+            _MenuItem(Icons.sports_esports_rounded, l10n.profileGames, Routes.games),
+            _MenuItem(Icons.settings_rounded, l10n.settingsTitle, Routes.settings),
+          ],
+        ),
+        const SizedBox(height: SoulSpacing.md),
         SoulCard(
           child: Row(
             children: [
@@ -128,6 +161,56 @@ class _Stat extends StatelessWidget {
           Text('$value', style: text.titleLarge),
           const SizedBox(height: 2),
           Text(label, style: text.labelMedium),
+        ],
+      ),
+    );
+  }
+}
+
+class _MenuItem {
+  const _MenuItem(this.icon, this.label, this.route);
+
+  final IconData icon;
+  final String label;
+  final String route;
+}
+
+/// Grid of shortcuts: wallet, store, daily gifts, agency, games, settings.
+class _ProfileMenu extends StatelessWidget {
+  const _ProfileMenu({required this.items});
+
+  final List<_MenuItem> items;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.soulColors;
+    return SoulCard(
+      padding: const EdgeInsets.symmetric(vertical: SoulSpacing.md, horizontal: SoulSpacing.sm),
+      child: GridView.count(
+        crossAxisCount: 3,
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        mainAxisSpacing: SoulSpacing.sm,
+        childAspectRatio: 1.15,
+        children: [
+          for (final item in items)
+            InkWell(
+              borderRadius: BorderRadius.circular(SoulRadius.md),
+              onTap: () => context.push(item.route),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    width: 46,
+                    height: 46,
+                    decoration: BoxDecoration(shape: BoxShape.circle, gradient: colors.brandGradient),
+                    child: Icon(item.icon, color: colors.gold, size: 24),
+                  ),
+                  const SizedBox(height: SoulSpacing.xs),
+                  Text(item.label, style: Theme.of(context).textTheme.labelMedium, maxLines: 1, overflow: TextOverflow.ellipsis),
+                ],
+              ),
+            ),
         ],
       ),
     );
