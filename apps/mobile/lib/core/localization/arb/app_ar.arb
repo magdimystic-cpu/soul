@@ -270,5 +270,19 @@
   "phoneCountry": "الدولة",
   "phoneNumber": "رقم الجوال",
   "phoneSendCode": "إرسال الرمز",
-  "validationPhone": "اكتب رقم جوال صحيح"
+  "validationPhone": "اكتب رقم جوال صحيح",
+  "roomsTabExplore": "استكشاف",
+  "roomsTabHot": "رائج",
+  "roomsTabPk": "PK",
+  "roomsTabFamily": "عائلة",
+  "roomsTabGame": "ألعاب",
+  "roomsEmptyTab": "ما فيه غرف هنا الحين. ارجع بعد شوي.",
+  "roomsWealthTitle": "ترتيب الثراء",
+  "roomsWealthWeekly": "هذا الأسبوع",
+  "bannerPkTitle": "تحدي PK بين الغرف",
+  "bannerPkBody": "غرفتك ضد غرفة ثانية، والأقوى يفوز.",
+  "bannerFestTitle": "مهرجان نجوم SOUL",
+  "bannerFestBody": "فعاليات أسبوعية وجوائز للغرف الأكثر نشاطاً.",
+  "bannerGiftTitle": "هدية الدخول",
+  "bannerGiftBody": "ادخل غرفة دقيقة واحدة واستلم هديتك اليومية."
 }

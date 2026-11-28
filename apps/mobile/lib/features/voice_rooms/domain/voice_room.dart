@@ -7,6 +7,9 @@ part 'voice_room.g.dart';
 
 enum RoomCategory { chat, music, learning, gaming }
 
+/// Tabs on the Rooms page.
+enum RoomsTab { explore, hot, pk, family, game }
+
 @freezed
 abstract class RoomSpeaker with _$RoomSpeaker {
   const factory RoomSpeaker({
@@ -48,6 +51,21 @@ abstract class VoiceRoom with _$VoiceRoom {
     /// Public numeric room id shown to users (e.g. "ID: 100245").
     @Default('') String displayId,
     DateTime? startedAt,
+
+    /// Owner's country (ISO 3166-1 alpha-2), shown as a flag on the room card.
+    String? countryCode,
+
+    /// Room level, grows with activity and gifts received.
+    @Default(1) int level,
+
+    /// Index into the card colour themes (see `RoomCardThemes`).
+    @Default(0) int theme,
+
+    /// A cross-room PK battle is running.
+    @Default(false) bool inPk,
+
+    /// Family (clan) that owns the room, if any.
+    String? familyName,
   }) = _VoiceRoom;
 
   const VoiceRoom._();
@@ -57,6 +75,9 @@ abstract class VoiceRoom with _$VoiceRoom {
   /// Seat count clamped to the supported 16–20 range.
   int get seatCount =>
       micSeats.clamp(AppConstants.roomMicSeatsMin, AppConstants.roomMicSeatsMax);
+
+  /// People in the room: listeners plus everyone on a mic.
+  int get audienceCount => listenerCount + speakers.length;
 
   int get freeSeats => (seatCount - speakers.length).clamp(0, seatCount);
 

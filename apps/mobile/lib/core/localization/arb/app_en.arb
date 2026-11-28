@@ -270,5 +270,19 @@
   "phoneCountry": "Country",
   "phoneNumber": "Phone number",
   "phoneSendCode": "Send code",
-  "validationPhone": "Enter a valid phone number"
+  "validationPhone": "Enter a valid phone number",
+  "roomsTabExplore": "Explore",
+  "roomsTabHot": "Hot",
+  "roomsTabPk": "PK",
+  "roomsTabFamily": "Family",
+  "roomsTabGame": "Games",
+  "roomsEmptyTab": "No rooms here right now. Check back soon.",
+  "roomsWealthTitle": "Wealth ranking",
+  "roomsWealthWeekly": "This week",
+  "bannerPkTitle": "Cross-room PK",
+  "bannerPkBody": "Your room against another — the strongest wins.",
+  "bannerFestTitle": "SOUL Stars Festival",
+  "bannerFestBody": "Weekly events and prizes for the most active rooms.",
+  "bannerGiftTitle": "Entry gift",
+  "bannerGiftBody": "Stay in a room for one minute and collect your daily gift."
 }

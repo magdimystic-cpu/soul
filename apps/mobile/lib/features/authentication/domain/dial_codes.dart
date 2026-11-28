@@ -1,3 +1,5 @@
+import '../../../core/utils/display_format.dart';
+
 /// Country calling codes offered on the phone sign-in screen.
 /// Flags are Unicode regional-indicator emoji, so no image assets are needed.
 class DialCode {
@@ -7,7 +9,7 @@ class DialCode {
   final String dialCode;
 
   /// `YE` → 🇾🇪
-  String get flag => String.fromCharCodes(isoCode.codeUnits.map((c) => 0x1F1E6 + c - 0x41));
+  String get flag => DisplayFormat.flag(isoCode);
 }
 
 abstract final class DialCodes {

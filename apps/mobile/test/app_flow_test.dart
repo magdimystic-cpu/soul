@@ -81,6 +81,11 @@ void main() {
     for (final label in ['Games', 'Rooms', 'Messages', 'Moments', 'Me']) {
       expect(find.descendant(of: bar, matching: find.text(label)), findsOneWidget);
     }
+    // Rooms page opens on Explore, with the five room tabs.
+    for (final label in ['Explore', 'Hot', 'PK', 'Family']) {
+      expect(find.widgetWithText(Tab, label), findsOneWidget);
+    }
+    expect(find.text('Wealth ranking'), findsOneWidget);
     // Demo content is always labeled.
     expect(find.text('Demo data'), findsWidgets);
   });
