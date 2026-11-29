@@ -1,0 +1,55 @@
+Resolving dependencies...
+Downloading packages...
+  material_color_utilities 0.13.0 (0.13.1 available)
+  test_api 0.7.14 (0.7.15 available)
+  xml 7.0.1 (7.1.0 available)
+Got dependencies!
+3 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading /home/runner/work/soul/soul/apps/mobile/test/auth_validators_test.dart
+00:00 +0: /home/runner/work/soul/soul/apps/mobile/test/auth_validators_test.dart: AuthValidators.email accepts valid addresses (trimmed)
+00:00 +1: /home/runner/work/soul/soul/apps/mobile/test/auth_validators_test.dart: AuthValidators.email rejects empty and malformed addresses
+00:00 +2: /home/runner/work/soul/soul/apps/mobile/test/auth_validators_test.dart: AuthValidators.newPassword requires length and letters + digits (Arabic digits count)
+00:00 +3: /home/runner/work/soul/soul/apps/mobile/test/auth_validators_test.dart: AuthValidators.newPassword confirmation must match
+00:00 +4: /home/runner/work/soul/soul/apps/mobile/test/auth_validators_test.dart: AuthValidators.username allows 3–32 latin letters, digits and underscore
+00:00 +5: /home/runner/work/soul/soul/apps/mobile/test/api_envelope_test.dart: parses the SOUL API error envelope with field details
+00:00 +6: /home/runner/work/soul/soul/apps/mobile/test/api_envelope_test.dart: ignores success bodies and garbage
+00:00 +7: /home/runner/work/soul/soul/apps/mobile/test/api_envelope_test.dart: unwrapData extracts data from success envelopes only
+00:00 +8: /home/runner/work/soul/soul/apps/mobile/test/rooms_page_test.dart: rooms tabs every tab has demo rooms and filters match the tab
+00:00 +9: /home/runner/work/soul/soul/apps/mobile/test/rooms_page_test.dart: rooms tabs hot is sorted by people in the room, most first
+00:00 +10: /home/runner/work/soul/soul/apps/mobile/test/rooms_page_test.dart: rooms tabs every demo room shows a valid country flag
+00:00 +11: /home/runner/work/soul/soul/apps/mobile/test/rooms_page_test.dart: wealth ranking returns the top 3 in rank order
+00:00 +12: /home/runner/work/soul/soul/apps/mobile/test/rooms_page_test.dart: DisplayFormat compact counts
+00:00 +13: /home/runner/work/soul/soul/apps/mobile/test/rooms_page_test.dart: DisplayFormat flags
+00:06 +14: /home/runner/work/soul/soul/apps/mobile/test/gift_panel_test.dart: gift catalog tabs every tab except custom has gifts, and codes are unique
+00:06 +15: /home/runner/work/soul/soul/apps/mobile/test/gift_panel_test.dart: gift catalog tabs privilege gifts need VIP, props are timed, every country has a flag gift
+00:06 +16: /home/runner/work/soul/soul/apps/mobile/test/gift_panel_test.dart: cost = price × quantity × recipients
+00:06 +17: /home/runner/work/soul/soul/apps/mobile/test/gift_panel_test.dart: WealthLevels levels follow 1000 · n²
+00:06 +18: /home/runner/work/soul/soul/apps/mobile/test/gift_panel_test.dart: WealthLevels progress and remaining
+00:06 +19: /home/runner/work/soul/soul/apps/mobile/test/gift_panel_test.dart: panel sends the picked gift with quantity to the chosen seat
+00:07 +20: /home/runner/work/soul/soul/apps/mobile/test/app_flow_test.dart: first launch: splash → language picker (Arabic RTL) → onboarding
+00:08 +21: /home/runner/work/soul/soul/apps/mobile/test/app_flow_test.dart: first launch: splash → language picker (Arabic RTL) → onboarding
+00:08 +22: /home/runner/work/soul/soul/apps/mobile/test/app_flow_test.dart: first launch: splash → language picker (Arabic RTL) → onboarding
+00:08 +23: /home/runner/work/soul/soul/apps/mobile/test/app_flow_test.dart: first launch: splash → language picker (Arabic RTL) → onboarding
+00:08 +24: /home/runner/work/soul/soul/apps/mobile/test/app_flow_test.dart: first launch: splash → language picker (Arabic RTL) → onboarding
+00:08 +25: /home/runner/work/soul/soul/apps/mobile/test/app_flow_test.dart: first launch: splash → language picker (Arabic RTL) → onboarding
+00:08 +26: /home/runner/work/soul/soul/apps/mobile/test/app_flow_test.dart: returning user with English saved: splash → welcome, LTR
+00:08 +27: /home/runner/work/soul/soul/apps/mobile/test/app_flow_test.dart: preview mode opens the main navigation with five tabs
+00:08 +28: /home/runner/work/soul/soul/apps/mobile/test/app_flow_test.dart: preview mode opens the main navigation with five tabs
+00:08 +29: /home/runner/work/soul/soul/apps/mobile/test/app_flow_test.dart: preview mode opens the main navigation with five tabs
+00:08 +30: /home/runner/work/soul/soul/apps/mobile/test/app_flow_test.dart: preview mode opens the main navigation with five tabs
+00:08 +31: /home/runner/work/soul/soul/apps/mobile/test/app_flow_test.dart: sign-in options require accepting the terms first
+00:09 +32: /home/runner/work/soul/soul/apps/mobile/test/app_flow_test.dart: Google sign-in says it is not live yet instead of faking success
+00:09 +33: /home/runner/work/soul/soul/apps/mobile/test/phone_validation_test.dart: AuthValidators.phone accepts typical national numbers
+00:09 +34: /home/runner/work/soul/soul/apps/mobile/test/phone_validation_test.dart: AuthValidators.phone rejects empty, short, long and non-numeric input
+00:09 +35: /home/runner/work/soul/soul/apps/mobile/test/phone_validation_test.dart: E.164 drops the trunk zero and converts Arabic-Indic digits
+00:09 +36: /home/runner/work/soul/soul/apps/mobile/test/phone_validation_test.dart: dial code flags are regional-indicator emoji
+00:10 +37: /home/runner/work/soul/soul/apps/mobile/test/gift_panel_parts_test.dart: tile
+00:10 +38: /home/runner/work/soul/soul/apps/mobile/test/gift_panel_parts_test.dart: grid of tiles
+00:10 +39: /home/runner/work/soul/soul/apps/mobile/test/gift_panel_parts_test.dart: recipients row
+00:10 +40: /home/runner/work/soul/soul/apps/mobile/test/gift_panel_parts_test.dart: level bar
+00:10 +41: /home/runner/work/soul/soul/apps/mobile/test/gift_panel_parts_test.dart: custom intro
+00:11 +42: /home/runner/work/soul/soul/apps/mobile/test/gift_panel_parts_test.dart: bottom bar
+00:11 +43: /home/runner/work/soul/soul/apps/mobile/test/gift_panel_parts_test.dart: whole panel without a sheet
+00:11 +44: /home/runner/work/soul/soul/apps/mobile/test/gift_panel_parts_test.dart: framework baseline: tabs + grid inside a bottom sheet
+00:11 +45: All tests passed!
