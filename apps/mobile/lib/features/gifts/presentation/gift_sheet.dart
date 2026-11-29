@@ -509,7 +509,13 @@ class GiftTile extends StatelessWidget {
       label: '${gift.localizedName(language)}, ${l10n.giftsCoins(gift.priceCoins)}',
       excludeSemantics: true,
       child: Material(
-        color: selected ? colors.purple.withValues(alpha: 0.55) : Colors.transparent,
+        color: selected
+            ? colors.purple.withValues(alpha: 0.55)
+            : legendary
+                ? colors.gold.withValues(alpha: 0.075)
+                : gift.tier == GiftTier.luxury
+                    ? colors.purple.withValues(alpha: 0.10)
+                    : Colors.transparent,
         borderRadius: radius,
         child: InkWell(
           borderRadius: radius,
@@ -517,14 +523,36 @@ class GiftTile extends StatelessWidget {
           child: Container(
             decoration: BoxDecoration(
               borderRadius: radius,
+              gradient: legendary && !selected
+                  ? LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        colors.gold.withValues(alpha: 0.16),
+                        colors.purple.withValues(alpha: 0.08),
+                        Colors.transparent,
+                      ],
+                    )
+                  : null,
               border: Border.all(
                 color: selected
                     ? colors.gold
                     : legendary
-                        ? colors.gold.withValues(alpha: 0.25)
-                        : Colors.transparent,
-                width: selected ? 1.5 : 1,
+                        ? colors.gold.withValues(alpha: 0.62)
+                        : gift.tier == GiftTier.luxury
+                            ? colors.purple.withValues(alpha: 0.42)
+                            : Colors.transparent,
+                width: selected ? 1.6 : legendary ? 1.25 : 1,
               ),
+              boxShadow: legendary
+                  ? [
+                      BoxShadow(
+                        color: colors.gold.withValues(alpha: selected ? 0.28 : 0.12),
+                        blurRadius: selected ? 16 : 10,
+                        spreadRadius: selected ? 1 : 0,
+                      ),
+                    ]
+                  : null,
             ),
             child: Stack(
               children: [
